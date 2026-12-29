@@ -1,5 +1,12 @@
-// Call Bridge entry point (placeholder until Phase 3 UI is built).
+import { BridgeApp } from './ui/index.ts';
+
 const app = document.getElementById('app');
 if (app) {
-  app.textContent = 'Call Bridge — setup complete.';
+  new BridgeApp(app);
+}
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    void navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
 }

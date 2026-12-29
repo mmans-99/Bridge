@@ -52,7 +52,9 @@ const fontRules = FONTS.map(([family, file, weight, style]) => {
   return `@font-face{font-family:'${family}';font-style:${style};font-weight:${weight};font-display:swap;src:url(data:font/woff2;base64,${b64}) format('woff2');}`;
 }).join('\n');
 
-const css = readFileSync(join(root, 'src/ui/styles.css'), 'utf8').replace('/*FONTS*/', () => fontRules);
+const baseCss = readFileSync(join(root, 'src/ui/styles.css'), 'utf8').replace('/*FONTS*/', () => fontRules);
+const bridgeCss = readFileSync(join(root, 'src/ui/bridge.css'), 'utf8');
+const css = `${baseCss}\n${bridgeCss}`;
 const html = readFileSync(join(root, 'src/index.html'), 'utf8')
   .replace('/*STYLES*/', () => css)
   .replace('/*BUNDLE*/', () => js);

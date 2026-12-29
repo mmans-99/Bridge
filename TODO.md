@@ -14,10 +14,7 @@ Open work only. Move finished lines to `docs/archive/todo/done.md` (newest first
 
 ## Phase 3: Offline Phone UI (`src/ui/`, `src/audio/`)
 
-- [ ] Wire copied card themes, fonts, SFX samples, and theme music from `src/pwa/` & `src/audio/`.
-- [ ] Build bidding screen (free-for-all raises, ratchet lock, combined table sum meter showing `>= 11`).
-- [ ] Build trick-taking table screen (4 seats, trump indicator, legal card highlight, forced trump feedback).
-- [ ] Build round summary, scoreboard, target-score adjustment, and Ultimate Round screens.
+- Done (2026-12-29) — moved to `docs/archive/todo/done.md`.
 
 ## Phase 4: Multiplayer & Polish (`src/net/`)
 

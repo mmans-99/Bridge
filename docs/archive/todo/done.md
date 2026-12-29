@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-29 — Phase 3: Offline Phone UI
+
+- Wired copied card themes (`classic`, `pub`, `modern`, `deco`, `neon`, `warehouse`), bundled fonts, SFX samples (`src/audio/sound.ts`), and 5 theme music packs (`fireside`, `80s`, `rock`, `synth`, `techno`) from `src/pwa/` & `src/audio/`.
+- Built bidding screen (`src/ui/controller.ts`, `bridge.css`) with free-for-all raises, ratchet lock-in, combined table sum meter (`>= 11`), bot calling/raising, and hand preview.
+- Built trick-taking table screen with 4 seats, trump indicator, legal card highlight, forced trump / follow-suit / discard guidance pills, trick winner highlight, and automatic bot pacing.
+- Built round summary, scoreboard modal, between-rounds target-score adjustment, Ultimate Round banner/replay states, match finished standings, Rules/Settings sheets, save/resume, and SW registration (`src/main.ts`, `src/index.html`, `build.mjs`).
+- Verified `npm run check`, `npm test` (29/29 pass), `npm run build`, and browser smoke test.
+
 ## 2026-12-29 — Phase 2: Session Layer & Bots
 
 - Built `src/session/types.ts`, `src/session/match.ts`, `src/session/storage.ts`, and `src/session/index.ts` (immutable match state machine, Round 1 immediate play, Round 2+ bidding/lock-in/ratchet, dealer rotation, round history, adjustable target score, Ultimate Round transitions, and pure JSON save/restore with schema validation).
