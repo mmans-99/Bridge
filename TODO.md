@@ -10,8 +10,7 @@ Open work only. Move finished lines to `docs/archive/todo/done.md` (newest first
 
 ## Phase 2: Session Layer & Bots (`src/session/`, `src/ai/`)
 
-- [ ] Match state, dealer rotation, round history, save/restore.
-- [ ] Basic computer players for solo play and testing (valid bidding + legal trick play).
+- Done (2026-12-29) — moved to `docs/archive/todo/done.md`.
 
 ## Phase 3: Offline Phone UI (`src/ui/`, `src/audio/`)
 

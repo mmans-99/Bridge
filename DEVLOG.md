@@ -11,3 +11,4 @@ Latest session entries only. Older days move to the top of `docs/archive/devlog/
 - Added standing rule in `CLAUDE.md` to warn the user to start a fresh chat when a conversation gets too long.
 - Recorded approved design decisions in `PROJECT.md` section 6 (optional/adjustable target score, tie -> Ultimate Round, immediate lock-in ratchet bidding, Solo vs. 3 bots first then Multiplayer, no pass-and-play).
 - Completed Phase 1 pure rules engine (`src/rules/types.ts`, `cards.ts`, `deal.ts`, `bidding.ts`, `play.ts`, `scoring.ts`, `index.ts`) and 17 unit tests in `tests/rules/`. Verified `npm run check`, `npm test` (17/17 pass), and `npm run build`.
+- Completed Phase 2 session layer (`src/session/types.ts`, `match.ts`, `storage.ts`, `index.ts`) and basic bot AI (`src/ai/bot.ts`, `index.ts`), plus `src/ai/**/*.ts` in `tsconfig.rules.json` and 12 new unit tests in `tests/session/` & `tests/ai/`. Verified `npm run check`, `npm test` (29/29 pass), and `npm run build`.

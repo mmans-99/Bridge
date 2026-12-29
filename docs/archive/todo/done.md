@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 2026-12-29 — Phase 2: Session Layer & Bots
+
+- Built `src/session/types.ts`, `src/session/match.ts`, `src/session/storage.ts`, and `src/session/index.ts` (immutable match state machine, Round 1 immediate play, Round 2+ bidding/lock-in/ratchet, dealer rotation, round history, adjustable target score, Ultimate Round transitions, and pure JSON save/restore with schema validation).
+- Built `src/ai/bot.ts` and `src/ai/index.ts` (`estimateHandStrength`, `chooseBotCall` with ratchet & table-min raise, `pickBotToRaise`, and `chooseBotCard` with legal play and double-call over-trick avoidance).
+- Added `src/ai/**/*.ts` to `tsconfig.rules.json`.
+- Wrote 12 unit tests in `tests/session/match.test.ts` and `tests/ai/bot.test.ts` — 29/29 total tests passing.
+
 ## 2026-12-29 — Phase 1: Pure Rules Engine
 
 - Resolved open questions in `PROJECT.md` section 6 (optional/adjustable target score, tie -> Ultimate Round, immediate lock-in ratchet flow, max call 13, Solo first then Multiplayer, no pass-and-play).
