@@ -1,0 +1,18 @@
+{
+  "name": "call-bridge",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Call Bridge: a 4-player trick-taking card game for phones, offline.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "tsc --noEmit -p tsconfig.rules.json && tsc --noEmit -p tsconfig.json",
+    "test": "tsx --test \"tests/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.24.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.6.0"
+  }
+}

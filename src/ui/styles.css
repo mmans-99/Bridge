@@ -1,0 +1,2085 @@
+/*FONTS*/
+/* Pubby app styles. Phone first: card-table green, cream cards, gold accents. */
+
+:root {
+  /* 9aq.19 A (3.0.5): the safe-area insets, read by the game layout (layout.ts viewSize). */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --felt: #1d5a24;
+  --felt-dark: #14421a;
+  --felt-light: #2a7432;
+  --cream: #fbf6e9;
+  --ink: #1d1d1b;
+  --muted: rgba(251, 246, 233, 0.72);
+  --gold: #f2c14e;
+  --red: #c62828;
+  --danger: #e0533d;
+  --panel: rgba(0, 0, 0, 0.22);
+  --line: rgba(251, 246, 233, 0.16);
+  --radius: 14px;
+  --tap: 48px;
+  color-scheme: dark;
+}
+
+/* 9bl.H.4 (4.0.0): Classic, the default: the 3.12.0 look (the values of main's hard-coded colours). */
+:root, html[data-theme="classic"], [data-theme-preview="classic"] {
+  --t-back-img: url("cards/classic/back.webp");
+  --t-bg: #133d18; --t-bg-art: radial-gradient(120% 80% at 50% 0%, #1a4f20, #133d18 45%, #0c2b10); --t-text: #fbf6e9; --t-accent: #f2c14e; --t-on-accent: #1d1d1b;
+  --t-btn-radius: 14px; --t-btn-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --t-btn-case: none; --t-btn-ls: 0; --t-btn-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+  --t-font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --t-font-head: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --t-head-weight: 800;
+  --t-logo-ink: #f2c14e; --t-logo-ls: 0.04em; --t-logo-shadow: 0 4px 0 rgba(0, 0, 0, 0.3); --t-logo-weight: 900;
+  --t-sheet: #fbf6e9; --t-sheet-ink: #1d1d1b; --t-sheet-muted: #5d5646; --t-sheet-radius: 18px; --t-sheet-frame: 0 0 #0000;
+  --t-rail: #5d3a1a; --t-rail-edge: 0 0 #0000; --t-rail-inner: inset 0 2px 2px rgba(255, 255, 255, 0.12), inset 0 -4px 8px rgba(0, 0, 0, 0.6);
+  --t-stitch: rgba(251, 246, 233, 0.28); --t-felt: radial-gradient(100% 120% at 50% 0%, #2e7d32, #1b5e20); --t-felt-art: none; --t-felt-shade: inset 0 0 26px rgba(0, 0, 0, 0.55);
+  --t-plate-bg: rgba(0, 0, 0, 0.32); --t-plate-text: #fbf6e9; --t-plate-line: transparent; --t-plate-radius: 999px;
+  --t-card: #fbf8f1; --t-card-ink: #1d1d1b; --t-card-red: #d0312d; --t-card-edge: rgba(0, 0, 0, 0.18); --t-card-radius: 7%/5%; --t-font-card: Georgia, 'Times New Roman', serif;
+  --t-court-bg: linear-gradient(170deg, #fff5d8, #f4dfa6); --t-court-edge: 2px solid currentColor; --t-court-color: inherit; --t-court-style: normal;
+  --t-back: linear-gradient(160deg, #b71c1c, #7f0000); --t-back-art: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.12) 0 6px, transparent 6px 12px); --t-back-edge: #fbf6e9;
+  --t-slap-burst: radial-gradient(circle at 50% 35%, #fff59d 0 30%, transparent 31%), repeating-conic-gradient(from 0deg, #ffeb3b 0deg 10deg, #ffc107 10deg 20deg);
+  --t-slap-ink: #e53935; --t-slap-ls: 0.02em; --t-slap-weight: 900; --t-font-slap: Impact, 'Arial Black', system-ui, sans-serif;
+  --t-haha-burst: radial-gradient(circle at 50% 35%, #e1f5c4 0 30%, transparent 31%), repeating-conic-gradient(from 0deg, #aed581 0deg 10deg, #7cb342 10deg 20deg); --t-haha-ink: #8e24aa;
+  --t-yes: #43a047; --t-yes-ink: #ffffff; --t-no: #e0533d; --t-no-ink: #ffffff;
+  --t-place-2: #c9ced6; --t-place-3: #cd8b4e; --t-place-4: #e0533d; --t-place-ink: #1d1d1b;
+  --t-turn-glow: rgba(242, 193, 78, 0.6);
+  --t-muted: rgba(251, 246, 233, 0.72);
+  --t-row: #ffffff; --t-row-ink: #1d1d1b; --t-row-line: #e8e1cf;
+  --t-tile: #fbf6e9; --t-tile-ink: #1d1d1b; --t-tile-line: transparent;
+  --t-chip: #fbf6e9; --t-chip-ink: #1d1d1b; --t-chip-line: transparent;
+  --t-pill: #fbf6e9; --t-pill-ink: #1d1d1b; --t-pill-line: transparent;
+  --t-tab-on: #fbf6e9; --t-tab-on-ink: #1d1d1b; --t-tab-off-ink: #5d5646; --t-tab-line: transparent;
+  --t-note: #fff3cf; --t-note-ink: #1d1d1b; --t-note-line: #f2c14e;
+  --t-no-line: #e0533d; --t-card-red-ink: #d0312d; --t-place-last-ink: #ffffff; --t-red-on-accent: #c62828;
+  --t-danger-ink: #e0533d;
+}
+html[data-theme="pub"], [data-theme-preview="pub"] {
+  --t-back-img: url("cards/pub/back.webp");
+  --t-bg: #14110e; --t-bg-art: none; --t-text: #f3ead8; --t-accent: #d4a85a; --t-on-accent: #1b140c;
+  --t-btn-radius: 14px; --t-btn-font: 'Figtree', system-ui, sans-serif; --t-btn-case: none; --t-btn-ls: 0; --t-btn-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+  --t-font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --t-font-head: 'Fraunces', Georgia, serif; --t-head-weight: 800;
+  --t-logo-ink: #d4a85a; --t-logo-ls: 0.04em; --t-logo-shadow: 0 4px 0 rgba(0, 0, 0, 0.3); --t-logo-weight: 800;
+  --t-sheet: #fbf6ea; --t-sheet-ink: #1b1916; --t-sheet-muted: #6e6352; --t-sheet-radius: 18px; --t-sheet-frame: 0 0 #0000;
+  --t-rail: #4a2a18; --t-rail-edge: 0 0 0 1px #d4a85a; --t-rail-inner: inset 0 2px 2px rgba(255, 255, 255, 0.12), inset 0 -4px 8px rgba(0, 0, 0, 0.6);
+  --t-stitch: rgba(212, 168, 90, 0.35); --t-felt: #1d4a36; --t-felt-art: none; --t-felt-shade: inset 0 0 40px rgba(0, 0, 0, 0.35);
+  --t-plate-bg: #14110e; --t-plate-text: #f3ead8; --t-plate-line: transparent; --t-plate-radius: 999px;
+  --t-card: #fbf6ea; --t-card-ink: #1b1916; --t-card-red: #b8322c; --t-card-edge: transparent; --t-card-radius: 10%; --t-font-card: 'Fraunces', Georgia, serif;
+  --t-court-bg: transparent; --t-court-edge: none; --t-court-color: inherit; --t-court-style: italic;
+  --t-back: #1d4a36; --t-back-art: repeating-linear-gradient(45deg, rgba(212, 168, 90, 0.22) 0 1px, transparent 1px 9px), repeating-linear-gradient(-45deg, rgba(212, 168, 90, 0.22) 0 1px, transparent 1px 9px); --t-back-edge: #fbf6ea;
+  --t-slap-burst: radial-gradient(circle at 50% 35%, #d9574f 0 30%, transparent 31%), repeating-conic-gradient(from 0deg, #b8322c 0deg 10deg, #a32a25 10deg 20deg);
+  --t-slap-ink: #fbf6ea; --t-slap-ls: 0.02em; --t-slap-weight: 400; --t-font-slap: 'Alfa Slab One', Georgia, serif;
+  --t-haha-burst: radial-gradient(circle at 50% 35%, #e6c58a 0 30%, transparent 31%), repeating-conic-gradient(from 0deg, #d4a85a 0deg 10deg, #b98c45 10deg 20deg); --t-haha-ink: #1b140c;
+  --t-yes: #1d4a36; --t-yes-ink: #fbf6ea; --t-no: #b8322c; --t-no-ink: #fbf6ea;
+  --t-place-2: #c4c1b8; --t-place-3: #b9794a; --t-place-4: #b8322c; --t-place-ink: #1b1916;
+  --t-turn-glow: rgba(212, 168, 90, 0.6);
+  --t-muted: #b5a68c;
+  --t-row: #f3ecdc; --t-row-ink: #1b1916; --t-row-line: #e2d6bd;
+  --t-tile: #221c16; --t-tile-ink: #f3ead8; --t-tile-line: #3a3026;
+  --t-chip: #221c16; --t-chip-ink: #f3ead8; --t-chip-line: transparent;
+  --t-pill: #14110e; --t-pill-ink: #f3ead8; --t-pill-line: transparent;
+  --t-tab-on: #1d4a36; --t-tab-on-ink: #fbf6ea; --t-tab-off-ink: #6e6352; --t-tab-line: transparent;
+  --t-note: #1b1611; --t-note-ink: #f3ead8; --t-note-line: #3a3026;
+  --t-no-line: transparent; --t-card-red-ink: #b8322c; --t-place-last-ink: #fbf6ea; --t-red-on-accent: #6e1c1c;
+  --t-danger-ink: #b8322c;
+}
+html[data-theme="modern"], [data-theme-preview="modern"] {
+  --t-back-img: url("cards/modern/back.webp");
+  --t-bg: #0c1214; --t-bg-art: none; --t-text: #e9efee; --t-accent: #ffb547; --t-on-accent: #1a1204;
+  --t-btn-radius: 16px; --t-btn-font: 'Bricolage Grotesque', system-ui, sans-serif; --t-btn-case: none; --t-btn-ls: 0; --t-btn-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+  --t-font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --t-font-head: 'Bricolage Grotesque', system-ui, sans-serif; --t-head-weight: 800;
+  --t-logo-ink: #ffffff; --t-logo-ls: -0.04em; --t-logo-shadow: none; --t-logo-weight: 800;
+  --t-sheet: #162124; --t-sheet-ink: #e9efee; --t-sheet-muted: #93a3a2; --t-sheet-radius: 20px; --t-sheet-frame: 0 0 0 1px #24363a;
+  --t-rail: #0a2624; --t-rail-edge: 0 0 0 1px #1d3d3a; --t-rail-inner: inset 0 2px 2px rgba(255, 255, 255, 0.12), inset 0 -4px 8px rgba(0, 0, 0, 0.6);
+  --t-stitch: rgba(255, 255, 255, 0.08); --t-felt: #14514d; --t-felt-art: none; --t-felt-shade: inset 0 0 #0000;
+  --t-plate-bg: #0c1214; --t-plate-text: #e9efee; --t-plate-line: transparent; --t-plate-radius: 999px;
+  --t-card: #ffffff; --t-card-ink: #111619; --t-card-red: #e5484d; --t-card-edge: transparent; --t-card-radius: 10%; --t-font-card: 'Bricolage Grotesque', system-ui, sans-serif;
+  --t-court-bg: transparent; --t-court-edge: none; --t-court-color: inherit; --t-court-style: normal;
+  --t-back: #ffb547; --t-back-art: repeating-linear-gradient(45deg, rgba(17, 22, 25, 0.28) 0 1px, transparent 1px 7px); --t-back-edge: #ffb547;
+  --t-slap-burst: radial-gradient(circle at 50% 35%, #ff7a7d 0 30%, transparent 31%), repeating-conic-gradient(from 0deg, #e5484d 0deg 10deg, #c93a3e 10deg 20deg);
+  --t-slap-ink: #ffffff; --t-slap-ls: -0.03em; --t-slap-weight: 800; --t-font-slap: 'Bricolage Grotesque', system-ui, sans-serif;
+  --t-haha-burst: radial-gradient(circle at 50% 35%, #ffd27a 0 30%, transparent 31%), repeating-conic-gradient(from 0deg, #ffb547 0deg 10deg, #e89a2c 10deg 20deg); --t-haha-ink: #1a1204;
+  --t-yes: #3ecf8e; --t-yes-ink: #06231a; --t-no: #2a3a3e; --t-no-ink: #e9efee;
+  --t-place-2: #c3ccd0; --t-place-3: #d08a5a; --t-place-4: #e5484d; --t-place-ink: #1a1204;
+  --t-turn-glow: rgba(255, 181, 71, 0.6);
+  --t-muted: #93a3a2;
+  --t-row: #1c2a2e; --t-row-ink: #e9efee; --t-row-line: #24363a;
+  --t-tile: #172326; --t-tile-ink: #e9efee; --t-tile-line: #24363a;
+  --t-chip: #24363a; --t-chip-ink: #e9efee; --t-chip-line: transparent;
+  --t-pill: #0c1214; --t-pill-ink: #e9efee; --t-pill-line: transparent;
+  --t-tab-on: #24363a; --t-tab-on-ink: #e9efee; --t-tab-off-ink: #93a3a2; --t-tab-line: transparent;
+  --t-note: #121b1e; --t-note-ink: #e9efee; --t-note-line: #24363a;
+  --t-no-line: transparent; --t-card-red-ink: #cf3a40; --t-place-last-ink: #1a1204; --t-red-on-accent: #8e1f24;
+  --t-danger-ink: #ff6b6b;
+}
+html[data-theme="deco"], [data-theme-preview="deco"] {
+  --t-back-img: url("cards/deco/back.webp");
+  --t-bg: #0b0b0c; --t-bg-art: repeating-linear-gradient(90deg, rgba(216, 182, 92, 0.06) 0 1px, transparent 1px 40px); --t-text: #f1e7cf; --t-accent: #d8b65c; --t-on-accent: #0b0b0c;
+  --t-btn-radius: 0; --t-btn-font: 'Josefin Sans', system-ui, sans-serif; --t-btn-case: uppercase; --t-btn-ls: 0.1em; --t-btn-shadow: none;
+  --t-font-body: 'Josefin Sans', system-ui, sans-serif; --t-font-head: 'Limelight', Georgia, serif; --t-head-weight: 400;
+  --t-logo-ink: #d8b65c; --t-logo-ls: 0.08em; --t-logo-shadow: none; --t-logo-weight: 400;
+  --t-sheet: #121212; --t-sheet-ink: #f1e7cf; --t-sheet-muted: #b7a985; --t-sheet-radius: 0; --t-sheet-frame: 0 0 0 1px #d8b65c, 0 0 0 5px #121212, 0 0 0 6px #d8b65c;
+  --t-rail: #141414; --t-rail-edge: 0 0 0 1px #d8b65c; --t-rail-inner: inset 0 0 0 4px #141414, inset 0 0 0 5px #d8b65c;
+  --t-stitch: rgba(216, 182, 92, 0.45); --t-felt: #0f3d33; --t-felt-art: repeating-conic-gradient(from 270deg at 50% 100%, rgba(216, 182, 92, 0.07) 0 6deg, transparent 6deg 18deg); --t-felt-shade: inset 0 0 #0000;
+  --t-plate-bg: #000000; --t-plate-text: #d8b65c; --t-plate-line: #d8b65c; --t-plate-radius: 0;
+  --t-card: #f6efdc; --t-card-ink: #121212; --t-card-red: #9e2a2b; --t-card-edge: #b8923c; --t-card-radius: 7%/5%; --t-font-card: 'Limelight', Georgia, serif;
+  --t-court-bg: #121212; --t-court-edge: 1px solid #b8923c; --t-court-color: #d8b65c; --t-court-style: normal;
+  --t-back: #121212; --t-back-art: repeating-conic-gradient(from 0deg at 50% 50%, rgba(216, 182, 92, 0.18) 0 6deg, transparent 6deg 12deg); --t-back-edge: #b8923c;
+  --t-slap-burst: #121212;
+  --t-slap-ink: #d8b65c; --t-slap-ls: 0.06em; --t-slap-weight: 400; --t-font-slap: 'Limelight', Georgia, serif;
+  --t-haha-burst: #d8b65c; --t-haha-ink: #0b0b0c;
+  --t-yes: #d8b65c; --t-yes-ink: #0b0b0c; --t-no: #121212; --t-no-ink: #d8b65c;
+  --t-place-2: #c9c6bd; --t-place-3: #b7814e; --t-place-4: #9e2a2b; --t-place-ink: #0b0b0c;
+  --t-turn-glow: rgba(216, 182, 92, 0.7);
+  --t-muted: #b7a985;
+  --t-row: #0b0b0c; --t-row-ink: #f1e7cf; --t-row-line: rgba(216, 182, 92, 0.35);
+  --t-tile: transparent; --t-tile-ink: #f1e7cf; --t-tile-line: rgba(216, 182, 92, 0.5);
+  --t-chip: #0b0b0c; --t-chip-ink: #d8b65c; --t-chip-line: #d8b65c;
+  --t-pill: #0b0b0c; --t-pill-ink: #d8b65c; --t-pill-line: #d8b65c;
+  --t-tab-on: transparent; --t-tab-on-ink: #d8b65c; --t-tab-off-ink: #b7a985; --t-tab-line: #d8b65c;
+  --t-note: #121212; --t-note-ink: #f1e7cf; --t-note-line: rgba(216, 182, 92, 0.45);
+  --t-no-line: #d8b65c; --t-card-red-ink: #9e2a2b; --t-place-last-ink: #f6efdc; --t-red-on-accent: #6b1a1b;
+  --t-danger-ink: #e0533d;
+}
+
+/* 9br.E (4.3.0): Neon 80s and Warehouse (values from design/music-styles/new-styles.css). */
+html[data-theme="neon"], [data-theme-preview="neon"] {
+  --t-back-img: url("cards/neon/back.webp");
+  --t-bg: #160b2e; --t-bg-art: linear-gradient(180deg, #160b2e 55%, #2a0f45); --t-text: #f7ecff; --t-accent: #ff4fa8; --t-on-accent: #1a0614;
+  --t-btn-radius: 12px; --t-btn-font: 'Righteous', system-ui, sans-serif; --t-btn-case: none; --t-btn-ls: 0.02em; --t-btn-shadow: 0 0 18px rgba(255, 79, 168, 0.45);
+  --t-font-body: 'Outfit', system-ui, sans-serif; --t-font-head: 'Righteous', system-ui, sans-serif; --t-head-weight: 400;
+  --t-logo-ink: #ff4fa8; --t-logo-ls: 0.04em; --t-logo-shadow: 0 0 12px rgba(255, 79, 168, 0.8), 3px 3px 0 #3ee6ff; --t-logo-weight: 400;
+  --t-sheet: #221142; --t-sheet-ink: #f7ecff; --t-sheet-muted: #c3b2e0; --t-sheet-radius: 16px; --t-sheet-frame: 0 0 0 1px #ff4fa8;
+  --t-rail: #0d0620; --t-rail-edge: 0 0 0 1px #3ee6ff, 0 0 14px rgba(62, 230, 255, 0.45); --t-rail-inner: inset 0 0 0 1px rgba(62, 230, 255, 0.25);
+  --t-stitch: rgba(62, 230, 255, 0.4); --t-felt: #2b1458; --t-felt-art: repeating-linear-gradient(0deg, rgba(255, 79, 168, 0.12) 0 1px, transparent 1px 22px), repeating-linear-gradient(90deg, rgba(255, 79, 168, 0.12) 0 1px, transparent 1px 22px); --t-felt-shade: inset 0 0 30px rgba(0, 0, 0, 0.45);
+  --t-plate-bg: #0d0620; --t-plate-text: #f7ecff; --t-plate-line: transparent; --t-plate-radius: 999px;
+  --t-card: #fdf8ff; --t-card-ink: #1a1033; --t-card-red: #e0245e; --t-card-edge: transparent; --t-card-radius: 10%; --t-font-card: 'Righteous', system-ui, sans-serif;
+  --t-court-bg: transparent; --t-court-edge: none; --t-court-color: inherit; --t-court-style: normal;
+  --t-back: #1a0d38; --t-back-art: radial-gradient(circle at 50% 62%, #ff4fa8 0 20%, transparent 21%), repeating-linear-gradient(0deg, rgba(62, 230, 255, 0.45) 0 1px, transparent 1px 7px); --t-back-edge: #3ee6ff;
+  --t-slap-burst: radial-gradient(circle at 50% 35%, #e0479a 0 30%, transparent 31%), repeating-conic-gradient(from 0deg, #c2187a 0deg 10deg, #a8136a 10deg 20deg);
+  --t-slap-ink: #ffffff; --t-slap-ls: 0.02em; --t-slap-weight: 400; --t-font-slap: 'Righteous', system-ui, sans-serif;
+  --t-haha-burst: radial-gradient(circle at 50% 35%, #9df3ff 0 30%, transparent 31%), repeating-conic-gradient(from 0deg, #3ee6ff 0deg 10deg, #22cce6 10deg 20deg); --t-haha-ink: #0d0620;
+  --t-yes: #2ee6a6; --t-yes-ink: #06231a; --t-no: #3d2470; --t-no-ink: #f7ecff;
+  --t-place-2: #cfc8e6; --t-place-3: #e09a62; --t-place-4: #c41a4f; --t-place-ink: #1a0614;
+  --t-turn-glow: rgba(255, 79, 168, 0.7);
+  --t-muted: #c3b2e0;
+  --t-row: #2b1752; --t-row-ink: #f7ecff; --t-row-line: #3d2470;
+  --t-tile: #221142; --t-tile-ink: #f7ecff; --t-tile-line: #3d2470;
+  --t-chip: #3d2470; --t-chip-ink: #f7ecff; --t-chip-line: transparent;
+  --t-pill: #0d0620; --t-pill-ink: #f7ecff; --t-pill-line: transparent;
+  --t-tab-on: #ff4fa8; --t-tab-on-ink: #1a0614; --t-tab-off-ink: #c3b2e0; --t-tab-line: transparent;
+  --t-note: #1d0f3a; --t-note-ink: #f7ecff; --t-note-line: #3d2470;
+  --t-no-line: transparent; --t-card-red-ink: #c81d52; --t-place-last-ink: #ffffff; --t-red-on-accent: #5c0a2e;
+  --t-danger-ink: #ff6f61;
+}
+html[data-theme="warehouse"], [data-theme-preview="warehouse"] {
+  --t-back-img: url("cards/warehouse/back.webp");
+  --t-bg: #111213; --t-bg-art: none; --t-text: #ececec; --t-accent: #19d3ff; --t-on-accent: #04161c;
+  --t-btn-radius: 4px; --t-btn-font: 'Archivo Black', system-ui, sans-serif; --t-btn-case: uppercase; --t-btn-ls: 0.04em; --t-btn-shadow: none;
+  --t-font-body: 'Space Grotesk', system-ui, sans-serif; --t-font-head: 'Archivo Black', system-ui, sans-serif; --t-head-weight: 400;
+  --t-logo-ink: #ececec; --t-logo-ls: -0.02em; --t-logo-shadow: none; --t-logo-weight: 400;
+  --t-sheet: #1b1c1e; --t-sheet-ink: #ececec; --t-sheet-muted: #a2a6ab; --t-sheet-radius: 6px; --t-sheet-frame: 0 0 0 1px #2c2e31;
+  --t-rail: #0a0a0a; --t-rail-edge: 0 0 0 1px #2c2e31; --t-rail-inner: inset 0 0 0 1px rgba(25, 211, 255, 0.18);
+  --t-stitch: rgba(25, 211, 255, 0.3); --t-felt: #262a2e; --t-felt-art: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 6px); --t-felt-shade: inset 0 0 40px rgba(0, 0, 0, 0.5);
+  --t-plate-bg: #0a0a0a; --t-plate-text: #ececec; --t-plate-line: transparent; --t-plate-radius: 4px;
+  --t-card: #f4f4f2; --t-card-ink: #0f1012; --t-card-red: #e3262f; --t-card-edge: transparent; --t-card-radius: 6%; --t-font-card: 'Archivo Black', system-ui, sans-serif;
+  --t-court-bg: transparent; --t-court-edge: none; --t-court-color: inherit; --t-court-style: normal;
+  --t-back: #0f1012; --t-back-art: repeating-linear-gradient(90deg, rgba(25, 211, 255, 0.6) 0 1px, transparent 1px 6px); --t-back-edge: #19d3ff;
+  --t-slap-burst: radial-gradient(circle at 50% 35%, #ff5a61 0 30%, transparent 31%), repeating-conic-gradient(from 0deg, #d81f28 0deg 10deg, #b8161e 10deg 20deg);
+  --t-slap-ink: #ffffff; --t-slap-ls: 0; --t-slap-weight: 400; --t-font-slap: 'Archivo Black', system-ui, sans-serif;
+  --t-haha-burst: radial-gradient(circle at 50% 35%, #8be9ff 0 30%, transparent 31%), repeating-conic-gradient(from 0deg, #19d3ff 0deg 10deg, #0fb8e0 10deg 20deg); --t-haha-ink: #04161c;
+  --t-yes: #19d3ff; --t-yes-ink: #04161c; --t-no: #2c2e31; --t-no-ink: #ececec;
+  --t-place-2: #c9ccd1; --t-place-3: #c98a55; --t-place-4: #c81e27; --t-place-ink: #0f1012;
+  --t-turn-glow: rgba(25, 211, 255, 0.7);
+  --t-muted: #a2a6ab;
+  --t-row: #222427; --t-row-ink: #ececec; --t-row-line: #2c2e31;
+  --t-tile: #1a1b1d; --t-tile-ink: #ececec; --t-tile-line: #2c2e31;
+  --t-chip: #2c2e31; --t-chip-ink: #ececec; --t-chip-line: transparent;
+  --t-pill: #0a0a0a; --t-pill-ink: #ececec; --t-pill-line: transparent;
+  --t-tab-on: #19d3ff; --t-tab-on-ink: #04161c; --t-tab-off-ink: #a2a6ab; --t-tab-line: transparent;
+  --t-note: #17181a; --t-note-ink: #ececec; --t-note-line: #2c2e31;
+  --t-no-line: transparent; --t-card-red-ink: #c81e27; --t-place-last-ink: #ffffff; --t-red-on-accent: #7a0c12;
+  --t-danger-ink: #ff6b5e;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  /* 9ao (2.38.1): a darker green than the table's felt, so the table stands out without a box round it. */
+  background: var(--t-bg-art), var(--t-bg);
+  background-attachment: fixed;
+  color: var(--t-text);
+  font: 16px/1.4 var(--t-font-body);
+  -webkit-tap-highlight-color: transparent;
+  /* No pinch zoom or double-tap zoom (scrolling still works), and no
+     pull-down-to-refresh or bounce at the ends of the page. */
+  touch-action: pan-x pan-y;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+.version { opacity: 0.7; margin-top: 4px; }
+
+button, input, select { font: inherit; }
+
+.screen {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: calc(12px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.15; font-family: var(--t-font-head); }
+h2 { font-size: 1.05rem; letter-spacing: 0.02em; }
+p { margin: 0; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.block { display: block; }
+.center { text-align: center; }
+.grow { flex: 1; min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.row { display: flex; gap: 8px; }
+
+/* ----- Buttons ----- */
+
+button {
+  min-height: var(--tap);
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--t-btn-radius);
+  background: var(--t-accent);
+  color: var(--t-on-accent);
+  font-weight: 700;
+  font-family: var(--t-btn-font);
+  cursor: pointer;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+button:active:not(:disabled) { transform: scale(0.97); }
+button:disabled { opacity: 0.4; cursor: default; }
+button.big { min-height: 56px; font-size: 1.1rem; border-radius: var(--t-btn-radius); font-family: var(--t-btn-font); text-transform: var(--t-btn-case); letter-spacing: var(--t-btn-ls); box-shadow: var(--t-btn-shadow); }
+button.secondary { background: var(--t-tile); color: var(--t-tile-ink); box-shadow: inset 0 0 0 1px var(--t-tile-line); }
+button.ghost { background: transparent; color: var(--cream); font-weight: 600; padding: 0 10px; }
+button.danger { background: var(--danger); color: #1b0c08; }
+button.small-btn { min-height: 40px; font-size: 0.9rem; }
+button.icon { width: var(--tap); padding: 0; background: rgba(251, 246, 233, 0.12); color: var(--cream); }
+button.sticky {
+  position: sticky;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* ----- Inputs ----- */
+
+input[type='text'], select {
+  min-height: var(--tap);
+  width: 100%;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--t-text);
+}
+input[type='text']::placeholder { color: var(--t-muted); }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--t-accent); outline-offset: 2px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+
+.toggle { display: flex; align-items: center; gap: 12px; min-height: var(--tap); cursor: pointer; }
+.toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.toggle-ui {
+  flex: none;
+  width: 52px; height: 30px;
+  border-radius: 15px;
+  background: var(--t-row-line);
+  position: relative;
+  transition: background 0.2s;
+}
+.toggle-ui::after {
+  content: '';
+  position: absolute; top: 3px; left: 3px;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--t-sheet-ink);
+  transition: transform 0.2s;
+}
+.toggle input:checked + .toggle-ui { background: var(--t-accent); }
+.toggle input:checked + .toggle-ui::after { transform: translateX(22px); }
+.toggle input:focus-visible + .toggle-ui { outline: 3px solid var(--t-accent); outline-offset: 2px; }
+
+/* ----- Panels and lists ----- */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.count {
+  display: inline-block;
+  min-width: 28px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--t-chip);
+  color: var(--t-chip-ink);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.empty { color: var(--t-muted); font-style: italic; }
+.warn { background: rgba(224, 83, 61, 0.2); border: 1px solid var(--danger); border-radius: 12px; padding: 10px 12px; }
+.note { background: color-mix(in srgb, var(--t-accent) 14%, transparent); border-left: 4px solid var(--t-accent); border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; }
+.note.warn { background: rgba(224, 83, 61, 0.18); border-left-color: var(--danger); }
+
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.list-row { display: flex; align-items: center; gap: 10px; background: var(--panel); border-radius: 12px; padding: 10px 12px; }
+.name { font-weight: 700; }
+
+/* Past games and profile details (history.ts) */
+.list-row.record, .list-row.profile { flex-wrap: wrap; }
+.list-row.record { flex-direction: column; align-items: stretch; }
+.record-head {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  background: transparent; color: inherit; text-align: left; font-weight: 400; padding: 0; min-height: var(--tap);
+}
+.list-row.profile .record-head { width: auto; flex: 1 1 0; min-width: 0; }
+.profile-details { flex-basis: 100%; display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid var(--t-tile-line); }
+.stat-row { display: flex; gap: 10px; font-size: 0.95rem; }
+.csv-box { width: 100%; font: 0.75rem/1.35 ui-monospace, monospace; border-radius: 10px; padding: 8px; margin: 8px 0; color: var(--ink); background: #fff; border: 1px solid #d8cfb8; }
+
+.top-bar { display: flex; align-items: center; gap: 4px; padding-right: 48px; }
+.top-bar h1 { font-size: 1.4rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 42px; border-radius: 999px; background: var(--t-chip); color: var(--t-chip-ink); box-shadow: inset 0 0 0 1px var(--t-chip-line); }
+.big-chip { min-height: 52px; padding: 0 20px; font-size: 1.05rem; }
+
+/* ----- Seats (setup) ----- */
+
+.seats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.seat { background: rgba(0, 0, 0, 0.2); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.seat-top, .seat-bottom { display: flex; align-items: center; gap: 8px; }
+/* 9aq.18 C: at 360 wide the name shortens with an ellipsis; the chips (Host, You) keep their room. */
+.seat-top > .name { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.seat-top > .chip-info, .seat-top > .seat-no { flex: 0 0 auto; }
+.seat-no {
+  flex: none;
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--t-chip); color: var(--t-chip-ink); font-weight: 800;
+}
+.host-btn { min-height: 38px; padding: 0 12px; font-size: 0.9rem; background: var(--t-tile); color: var(--t-tile-ink); }
+.host-btn.on { background: var(--t-accent); color: var(--t-on-accent); }
+
+/* ----- Home ----- */
+
+.home { min-height: 100vh; min-height: 100dvh; justify-content: center; gap: 18px; }
+/* 5.0.1 (user 2026-12-15): the whole menu fits on one screen. The logo gives way to the rest (about 440 px of buttons,
+   gaps and padding; more with a saved game to carry on). Settings and Help sit in the bottom row with Exit. */
+@media (orientation: portrait) {
+  .home .logo-art { width: min(86vw, 340px, max(190px, calc((100dvh - var(--home-rest, 440px)) * 344 / 236))); }
+  .home:has(.carry-on) { --home-rest: 510px; }
+  .home:has(.carry-on + .note) { --home-rest: 560px; }
+}
+.home .stack { gap: 10px; }
+/* 5.0.1 (user 2026-12-15): menu buttons with an icon tile on the left, the label, and a count on the right. */
+.home .menu-btn { display: flex; align-items: center; gap: 12px; padding: 0 12px; text-align: left; min-height: 58px; }
+.home .menu-btn .mb-ic { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: min(10px, var(--t-btn-radius)); background: color-mix(in srgb, currentColor 13%, transparent); }
+.home .menu-btn .mb-ic .ic { font-size: 1.25rem; vertical-align: 0; }
+.home .menu-btn .mb-label { flex: 1; min-width: 0; }
+.home .menu-btn .mb-count { flex: none; min-width: 30px; padding: 3px 10px; border-radius: 999px; text-align: center; font-size: 0.9rem; font-variant-numeric: tabular-nums; background: color-mix(in srgb, currentColor 14%, transparent); }
+/* The bottom row: Settings, Rules, Exit, three equal buttons in the same style as the menu (icon over a short word). */
+.home-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.home-tools .tool-btn { position: static; width: auto; height: auto; min-height: 62px; margin: 0; padding: 6px 4px; border-radius: var(--t-btn-radius);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  background: var(--t-tile); color: var(--t-tile-ink); box-shadow: inset 0 0 0 1px var(--t-tile-line);
+  font-family: var(--t-btn-font); text-transform: var(--t-btn-case); letter-spacing: var(--t-btn-ls); font-size: 0.85rem; font-weight: 700; z-index: auto; }
+.home-tools .tool-btn .ic { font-size: 1.35rem; }
+.home .menu-btn .mb-label { line-height: 1.15; } /* on a very narrow screen a long label wraps rather than being cut */
+.logo { text-align: center; display: flex; flex-direction: column; align-items: center; }
+/* 9bw.B (5.0.0): the logo is one picture, width min(86vw, 340px); landscape at most 34vh tall.
+   5.0.1: 344 x 236 units (was 320 x 196, which cut off the glow and the y's tail). */
+.logo-art { display: block; width: min(86vw, 340px); height: auto; aspect-ratio: 344 / 236; }
+@media (orientation: landscape) and (max-height: 600px) { .logo-art { width: auto; height: 34vh; } }
+
+/* ----- Game ----- */
+
+.game-bar { display: flex; align-items: center; justify-content: space-between; padding-right: 48px; }
+.menu { gap: 8px; }
+.banner {
+  text-align: center;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 25%, transparent), color-mix(in srgb, var(--t-accent) 10%, transparent));
+  border: 1px solid color-mix(in srgb, var(--t-accent) 50%, transparent);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.banner-big { font-size: 1.3rem; font-weight: 800; color: var(--t-accent); }
+.seat-list { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem; font-weight: 700;
+  background: var(--t-tile);
+  vertical-align: 2px;
+}
+.tag.gold { background: var(--t-accent); color: var(--t-on-accent); }
+
+.handoff {
+  min-height: 70vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+.handoff-icon { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 2.6rem; animation: nudge 1.6s ease-in-out infinite; }
+.handoff-icon .ic:last-child { font-size: 1.6rem; }
+.handoff-name { font-size: 2.6rem; font-weight: 900; color: var(--t-accent); word-break: break-word; }
+.handoff .big { width: 100%; margin-top: 16px; }
+@keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(10px) rotate(6deg); } }
+
+.hand-head { display: flex; align-items: center; gap: 10px; }
+.hand { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px; }
+/* ===== 2.24 card faces (CODE.md 9u Part D) ===== */
+.card {
+  position: relative; overflow: hidden;
+  aspect-ratio: 5 / 7;
+  border: 0; /* 9bs.E: the picture is the whole card */
+  border-radius: 6% / 4.3%; /* matches the pictures' rounded corners (400 x 560 px, 24 px radius) */
+  background: var(--t-card);
+  color: var(--t-card-ink);
+  box-shadow: -2px 2px 6px rgba(0, 0, 0, 0.35);
+  container-type: inline-size;
+  font-family: var(--t-font-card);
+}
+.hand.fresh .card { animation: deal-in 0.35s ease-out both; }
+/* 9bs.E: the card's picture (cards/<theme>/<name>.webp) fills the card. While it loads, the card is the plain card colour. */
+.card .card-img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* A card whose picture can't load shows its short label in plain text (cards.ts). */
+.card.card-text { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 24cqw; color: var(--t-card-ink); }
+.card.card-text.red { color: var(--t-card-red-ink); }
+/* Tiny cards (26 px, last-trick row): the picture's top-left corner, enlarged, so the rank and suit can be read. */
+.card.tiny-card .card-img { width: 300%; height: 300%; inset: auto; left: 0; top: 0; }
+.card.red { color: var(--t-card-red); }
+/* Fanned hand: the cards overlap in an arc, placed by fanLayout (cards.ts). */
+.hand.fan { display: block; position: relative; height: var(--fan-h, 150px); }
+.hand.fan .card { position: absolute; left: var(--x, 0); top: var(--y, 0); width: var(--card-w, 72px); rotate: var(--rot, 0deg); }
+/* A card you can't play is darker, not see-through (overlapped cards would show through). */
+.hand.fan .card.dim { opacity: 1; filter: brightness(0.55) saturate(0.6); }
+/* No end frame: the card settles on its own opacity and position, so .dim and .selected show (G4 fix). */
+@keyframes deal-in { from { opacity: 0; translate: 0 14px; } }
+.counts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.counts li { display: flex; gap: 8px; }
+
+/* ----- Quick rules ----- */
+
+.rules-btn {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top));
+  right: max(10px, calc(50% - 250px));
+  width: 42px; min-height: 42px; height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.2rem; font-weight: 900;
+  z-index: 20;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 30;
+  display: flex; align-items: flex-end; justify-content: center;
+  animation: fade 0.15s ease-out;
+}
+.sheet {
+  width: 100%; max-width: 560px; max-height: 88vh;
+  overflow-y: auto;
+  background: var(--t-sheet); color: var(--t-sheet-ink);
+  border-radius: var(--t-sheet-radius) var(--t-sheet-radius) 0 0;
+  box-shadow: var(--t-sheet-frame);
+  padding: 16px 18px calc(24px + env(safe-area-inset-bottom));
+  animation: slide-up 0.22s ease-out;
+}
+.sheet .muted { color: var(--t-sheet-muted); }
+.sheet button.ghost { color: var(--t-sheet-ink); }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; position: sticky; top: -16px; background: var(--t-sheet); padding: 4px 0; }
+.md h3 { margin: 16px 0 4px; font-size: 1rem; color: var(--t-sheet-ink); }
+.md p, .md ul { margin: 0 0 6px; }
+.md ul { padding-left: 20px; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes slide-up { from { transform: translateY(40px); opacity: 0; } }
+
+/* 2.29 (CODE.md 9x.1): the "updated" notice is a button; a tap reloads Pubby. */
+/* 9aq.18 B: a join or leave toast under the top bar (netlobby flash), not over the seats or the buttons. */
+.toast.top-toast { top: calc(64px + env(safe-area-inset-top)); bottom: auto; }
+
+.toast.update-toast { border: 0; text-align: center; cursor: pointer; font-weight: 700; color: var(--t-tile-ink); background: var(--t-tile); }
+
+.toast {
+  position: fixed;
+  left: 50%; bottom: calc(90px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(92vw, 480px);
+  background: var(--t-pill); color: var(--t-pill-ink);
+  border-radius: 12px;
+  padding: 12px 14px;
+  z-index: 40;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  animation: fade 0.15s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ===== Slice 2: table, dealing, play, pop-ups ===== */
+
+.red-text { color: #ff8a80; }
+.sheet .red-text { color: var(--t-danger-ink); }
+.card .red-text { color: var(--t-card-red-ink); }
+
+/* Seats along the top */
+.seat-strip { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.seat-chip {
+  min-height: 52px; min-width: 74px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 2px solid transparent;
+  color: var(--cream);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px;
+  position: relative;
+  font-weight: 600;
+}
+button.seat-chip { background: var(--t-tile); color: var(--t-tile-ink); box-shadow: inset 0 0 0 1px var(--t-tile-line); }
+.seat-chip.turn { border-color: var(--t-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--t-accent) 35%, transparent); animation: glow 1.4s ease-in-out infinite; }
+.seat-chip.out { opacity: 0.6; }
+.seat-name { font-size: 0.9rem; max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.seat-count { font-size: 0.8rem; opacity: 0.85; }
+.seat-tag { font-size: 0.65rem; background: var(--t-accent); color: var(--t-on-accent); border-radius: 999px; padding: 0 6px; }
+.seat-host { position: absolute; top: 2px; right: 5px; font-size: 0.7rem; color: var(--t-accent); }
+button.seat-chip .seat-host { color: var(--t-accent); }
+@keyframes glow { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--t-accent) 15%, transparent); } }
+
+/* Dealing */
+.deck-area { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 0; }
+.deck { position: relative; width: 72px; height: 100px; }
+.deck .card-back { position: absolute; inset: 0; }
+.deck .card-back:nth-child(1) { transform: translate(-4px, 4px) rotate(-4deg); }
+.deck .card-back:nth-child(2) { transform: translate(3px, 2px) rotate(3deg); }
+.deck-count {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: var(--t-chip); color: var(--t-chip-ink); font-weight: 800;
+  border-radius: 999px; padding: 2px 10px; font-size: 0.95rem;
+}
+.card-back {
+  width: 72px; height: 100px; border-radius: 6% / 4.3%;
+  background: var(--t-back-img) center / 100% 100% no-repeat, var(--t-back);
+  border: 0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+.card-back.flying { position: fixed; width: 36px; height: 50px; border-width: 2px; z-index: 28; pointer-events: none; }
+
+/* The felt: current trick */
+.felt {
+  background: var(--t-felt);
+  border: 6px solid var(--t-rail);
+  border-radius: 22px;
+  padding: 10px 12px 12px;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35), 0 4px 10px rgba(0, 0, 0, 0.3);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.felt-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
+.waste { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.waste-pile { width: 16px; height: 22px; border-radius: 6% / 4.3%; background: var(--t-back-img) center / 100% 100% no-repeat, var(--t-back); border: 0; box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3); }
+.trick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; min-height: 92px; align-items: center; }
+.empty-trick { color: var(--t-muted); font-style: italic; }
+.trick-play { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.trick-play.new { animation: drop-in 0.3s ease-out both; }
+.trick-name { font-size: 0.75rem; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card.small-card { width: 46px; aspect-ratio: 5 / 7; animation: none; }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-24px) rotate(-8deg) scale(1.1); } }
+.last-trick { font-size: 0.85rem; border-top: 1px dashed var(--line); padding-top: 6px; line-height: 1.6; }
+.lt-result { color: var(--t-accent); }
+
+/* Hand */
+.hand-section { display: flex; flex-direction: column; gap: 10px; }
+.card.tiny, .suit.tiny { font-size: 0.65rem; font-weight: 700; }
+.card.playable { cursor: pointer; outline: 2px solid color-mix(in srgb, var(--t-accent) 0%, transparent); transition: transform 0.12s ease, box-shadow 0.12s; }
+.card.dim { opacity: 0.38; filter: grayscale(0.4); }
+/* 3.3.2 (9ay.B): a joker set aside with the last normal card: shown dimmed, with a small lock, not playable. */
+.card.locked { position: relative; }
+.card.locked::after { content: ''; position: absolute; right: 6%; bottom: 6%; width: 22%; height: 22%; border-radius: 3px; background: currentColor; opacity: 0.7; }
+.card.selected { transform: translateY(-10px); box-shadow: 0 0 0 3px var(--t-accent), 0 10px 18px rgba(0, 0, 0, 0.45); }
+.play-bar { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; z-index: 5; }
+.choice { border-color: var(--t-accent); }
+.handoff.compact { min-height: 0; padding: 8px 0; }
+.handoff.compact .handoff-name { font-size: 2rem; }
+
+/* Results */
+table.results { width: 100%; border-collapse: collapse; }
+/* 9ad.4 (2.34): the points table. Sticky cells need an opaque colour (the panel is see-through). */
+.score-sheet { overflow-x: auto; padding: 8px; }
+.score-sheet table.results { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+.score-sheet table.results th, .score-sheet table.results td { padding: 4px 6px; text-align: center; white-space: nowrap; }
+.score-sheet table.results th:nth-child(2), .score-sheet table.results td:nth-child(2) { text-align: left; position: sticky; left: 0; background: var(--t-bg); }
+.score-sheet table.results th:last-child, .score-sheet table.results td:last-child { position: sticky; right: 0; background: var(--t-bg); font-weight: 800; }
+.score-sheet table.results th { color: var(--t-accent); }
+.score-sheet table.results tr.me-row td { color: var(--t-accent); }
+.score-sheet table.results td.lost { color: var(--danger); }
+.results th { text-align: left; font-size: 0.8rem; color: var(--t-muted); font-weight: 600; padding: 4px 6px; }
+.results td { padding: 8px 6px; border-top: 1px solid var(--line); }
+.results td:nth-child(3), .results td:nth-child(4), .results th:nth-child(3), .results th:nth-child(4) { text-align: right; }
+.loser-row { background: color-mix(in srgb, var(--danger) 15%, transparent); }
+.standings { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+.standings li > span { display: inline-block; min-width: 60%; }
+
+/* Pop-ups */
+.popup-overlay { align-items: center; z-index: 35; background: rgba(0, 0, 0, 0.72); }
+/* 9aj.2 (2.36): Stop fast forward stays on screen while pop-ups come back to back; it sits above the overlay. */
+.ff-stop { position: fixed; left: 50%; translate: -50% 0; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 36; box-shadow: 0 0 0 3px var(--t-accent); min-width: 220px; }
+@media (prefers-reduced-motion: reduce) { .ff-stop { transition: none; } }
+/* 9ai.2 (2.36): "Amy came 1st!" with a place badge (1st gold, 2nd silver, 3rd bronze, then cream). */
+.place-icon { width: 68px; height: 68px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--t-row-line); }
+.place-icon .icon { width: 36px; height: 36px; }
+.place-big { font-size: 1.4rem; font-weight: 900; padding: 6px 18px; border-radius: 999px; background: var(--t-row-line); color: var(--t-row-ink); }
+.place-1 { background: var(--t-accent); color: var(--t-on-accent); }
+.place-2 { background: var(--t-place-2); color: var(--t-place-ink); }
+.place-3 { background: var(--t-place-3); color: var(--t-place-ink); }
+/* 9ai.1 (2.36): the line that says a pop-up closes on a tap. */
+.tap-hint { font-size: 0.8rem; color: var(--t-sheet-muted); margin-top: 4px; }
+.popup.slap .tap-hint { background: var(--t-pill); color: var(--t-pill-ink); border-radius: 8px; padding: 2px 8px; }
+.popup {
+  width: min(88vw, 380px);
+  background: var(--t-sheet); color: var(--t-sheet-ink);
+  border-radius: var(--t-sheet-radius);
+  padding: 22px 18px 16px;
+  text-align: center;
+  display: flex; flex-direction: column; gap: 8px; align-items: center;
+  box-shadow: var(--t-sheet-frame), 0 16px 40px rgba(0, 0, 0, 0.5);
+  animation: pop 0.28s cubic-bezier(.2, 1.6, .4, 1);
+}
+.popup-icon { font-size: 2.6rem; line-height: 1; }
+.popup-title { font-size: 1.5rem; font-weight: 900; }
+.loser-line { font-size: 1.2rem; font-weight: 800; color: var(--t-danger-ink); }
+.popup-ok { margin-top: 6px; min-width: 120px; }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } }
+
+.popup.slap {
+  background: var(--t-slap-burst);
+  border: 4px solid var(--ink);
+  animation: slap-in 0.45s cubic-bezier(.2, 1.8, .4, 1);
+}
+.slap-word {
+  font-size: 4.2rem; font-weight: var(--t-slap-weight); line-height: 1;
+  color: var(--t-slap-ink);
+  letter-spacing: var(--t-slap-ls);
+  -webkit-text-stroke: 3px var(--ink);
+  text-shadow: 5px 5px 0 var(--ink);
+  transform: rotate(-6deg);
+  font-family: var(--t-font-slap);
+}
+.slap-who { font-size: 1.05rem; font-weight: 800; background: var(--t-pill); color: var(--t-pill-ink); border-radius: 999px; padding: 3px 12px; }
+.popup.slap .small { background: var(--t-pill); color: var(--t-pill-ink); border-radius: 8px; padding: 2px 8px; }
+.emoji-btn { font-size: 2rem; width: 64px; height: 64px; border-radius: 50%; background: var(--t-row); border: 3px solid var(--t-row-line); padding: 0; }
+@keyframes slap-in {
+  0% { transform: scale(2.2) rotate(12deg); opacity: 0; }
+  60% { transform: scale(0.92) rotate(-3deg); opacity: 1; }
+  80% { transform: scale(1.04) rotate(1deg); }
+  100% { transform: none; }
+}
+.float-emoji { position: fixed; font-size: 2.2rem; z-index: 60; pointer-events: none; animation: float-up 1.4s ease-out forwards; }
+@keyframes float-up { to { transform: translate(var(--drift, 0), -220px) scale(1.5) rotate(20deg); opacity: 0; } }
+.float-phrase {
+  position: fixed; z-index: 60; pointer-events: none;
+  max-width: 70vw;
+  transform: translateX(-50%);
+  background: var(--t-pill); color: var(--t-accent);
+  font-weight: 800; font-style: italic;
+  border-radius: 12px; padding: 6px 12px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+  animation: float-phrase 2s ease-out forwards;
+}
+@keyframes float-phrase {
+  0% { transform: translate(-50%, 10px) scale(0.7); opacity: 0; }
+  12% { transform: translate(-50%, 0) scale(1.05); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--drift, 0)), -200px) scale(1); opacity: 0; }
+}
+
+/* Reactions drawer: 😂 button bottom left, slides open, stays until put away */
+.game { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+.reactions-toggle {
+  position: fixed;
+  left: max(12px, calc(50% - 250px));
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  width: 54px; height: 54px; min-height: 54px; padding: 0;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  /* 9bl.H.7: the same fill, icon colour and (no) ring as the top-bar .icon-btn; the icon is ~55% of the button. */
+  display: inline-grid; place-items: center;
+  background: rgba(0, 0, 0, 0.25); color: var(--cream);
+  border: 0;
+  z-index: 38;
+}
+.reactions-toggle.on { background: var(--t-accent); color: var(--t-on-accent); }
+/* Reactions sheet (2.11): every phrase in a grid, above the 😂 button; scrolls up and down. */
+.reactions-sheet {
+  position: fixed;
+  left: 10px; right: 10px;
+  bottom: calc(122px + env(safe-area-inset-bottom)); /* 9ad.5 (2.34): raised above the typing bar */
+  max-height: 42vh;
+  overflow-y: auto; overflow-x: hidden;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px;
+  padding: 12px;
+  /* See-through (CODE.md 9u Part B): the game shows behind the sheet. No backdrop-filter (slow on older Android). */
+  background: rgba(20, 30, 20, 0.28);
+  border: 1px solid color-mix(in srgb, var(--t-accent) 55%, transparent);
+  border-radius: 18px;
+  box-shadow: none;
+  z-index: 37;
+}
+.reactions-sheet.opening { animation: sheet-up 0.22s ease-out; }
+/* 9al.5 (2.37.1): with the 😂 in the action row, the sheet sits just above that row (--bar-h set by gameFrame). */
+/* 9am.2 (2.37.2): the typing bar and the sheet sit above the 😂 / ✕ button (--react-bottom, set by app.ts paint). */
+html:has(.react-inline) .msg-bar { bottom: var(--react-bottom, 84px); }
+html:has(.react-inline) .reactions-sheet { left: 8px; right: 8px; bottom: calc(var(--react-bottom, 84px) + 56px); max-height: min(42vh, calc(100dvh - var(--react-bottom, 84px) - 120px)); }
+/* 9am.2: on the results screen the sheet is solid, so the results text does not show through. */
+html:has(.results-footer .react-inline) .reactions-sheet { background: var(--t-bg); border-color: color-mix(in srgb, var(--t-accent) 55%, transparent); }
+html:has(.results-footer .react-inline) .phrase-chip { background: rgba(0, 0, 0, 0.35); }
+/* 9am.2 (option a): a full-screen transparent layer under the sheet; a tap on it closes the sheet. */
+.react-catcher { position: fixed; inset: 0; z-index: 36; background: transparent; }
+/* 9am.2: an open ✕ sits above the catcher, so it can be tapped as itself (it also closes the sheet). */
+.react-inline.on { position: relative; z-index: 38; }
+/* 2.37.3: the inline button keeps none of the floating button's offsets (bottom: 14px pushed the open ✕ out of its row). */
+.react-inline { inset: auto; }
+@keyframes sheet-up { from { transform: translateY(12px); opacity: 0; } }
+.phrase-chip { min-height: 44px; padding: 6px 10px; border-radius: 14px; background: rgba(29, 29, 27, 0.55); color: var(--t-accent); text-shadow: 0 1px 2px #000; border: 1px solid color-mix(in srgb, var(--t-accent) 40%, transparent); font-size: 0.9rem; font-style: italic; text-align: left; line-height: 1.25; }
+.phrase-chip.laugh-chip { font-style: normal; font-size: 1.1rem; font-weight: 800; text-align: center; }
+/* Top bar (2.11): nothing in the bar shrinks, so the buttons keep their shape when the bar is full. */
+.game-bar > * { flex: none; }
+/* 2.27 (CODE.md 9v.1): Fast forward / Skip banner under the top bar. */
+.fast-banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; padding: 6px 10px; border-radius: 10px; background: var(--t-tile); color: var(--t-tile-ink); font-size: 0.9rem; }
+.fast-banner button.small { padding: 4px 10px; font-size: 0.85rem; }
+
+/* SLAP! countdown */
+.slap-timer { width: 70%; height: 6px; border-radius: 3px; background: rgba(29, 29, 27, 0.25); overflow: hidden; margin-top: 4px; }
+.slap-timer span { display: block; height: 100%; background: var(--ink); transform-origin: left; animation: shrink linear forwards; }
+@keyframes shrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+.popup.seen, .popup.seen.slap { animation: none; }
+.overlay:has(.popup.seen) { animation: none; }
+
+/* ===== Slice 3: votes, hidden swap, Reaction Tap ===== */
+
+.vote-panel { border-color: var(--t-accent); }
+.vote-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vote-yes { background: var(--t-yes); color: var(--t-yes-ink); font-size: 1.4rem; }
+.vote-no { background: var(--t-no); color: var(--t-no-ink); font-size: 1.4rem; }
+
+.popup.vote-pop { gap: 4px; }
+.vote-says { font-size: 1.2rem; font-weight: 800; color: var(--t-sheet-muted); }
+.vote-word { font-size: 4rem; font-weight: 900; line-height: 1; letter-spacing: 0.02em; animation: stamp 0.4s cubic-bezier(.2, 1.8, .4, 1) 0.25s both; }
+.vote-word.yes { color: var(--t-yes); }
+.vote-word.no { color: var(--t-danger-ink); }
+.popup.seen .vote-word { animation: none; }
+
+/* 9ai.4 (2.36): the vote card: solid, one row per player, YES and NO underneath. */
+.vote-card { background: var(--t-sheet); color: var(--t-sheet-ink); border-radius: 20px; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55); padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+.vote-head { display: flex; align-items: center; gap: 12px; }
+.vote-head-text { min-width: 0; }
+.vote-head .vote-q { justify-content: flex-start; text-align: left; font-size: 22px; font-weight: 900; margin: 0; }
+.vote-head .muted { margin: 2px 0 0; }
+/* 9aj.3 (2.36): the global --muted is cream (made for the felt); on the cream cards it was invisible. */
+.vote-card .muted, .take-card .muted, .take-sheet .muted { color: var(--t-sheet-muted); }
+.take-status .muted { color: var(--t-tile-ink); opacity: 0.75; }
+/* 9aj.3 (2.36): the tie band: the counts, or "It's a tie" on one phone (where the vote is secret). */
+.tie-band { background: var(--t-note); border: 1.5px solid var(--t-accent); border-radius: 12px; padding: 8px 10px; font-weight: 700; text-align: center; color: var(--t-note-ink); }
+.vote-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--t-accent); display: flex; align-items: center; justify-content: center; flex: none; }
+.vote-icon .icon { width: 26px; height: 26px; }
+.ballot-list { display: flex; flex-direction: column; gap: 6px; }
+.ballot-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 12px; background: var(--t-row); color: var(--t-row-ink); border: 2px solid transparent; }
+.ballot-row.mine { border-color: var(--t-accent); }
+.ballot-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ballot-name b { font-size: 16px; }
+.ballot-name small { color: var(--t-row-ink); opacity: 0.75; }
+.vote-disc { width: var(--d); height: var(--d); border-radius: 50%; background: var(--t-row); border: 2px solid var(--t-row-ink); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: calc(var(--d) * 0.36); line-height: 1; flex: none; color: var(--t-row-ink); }
+.pill { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+.pill .icon { width: 14px; height: 14px; }
+.pill.yes { background: var(--t-yes); color: var(--t-yes-ink); }
+.pill.no { background: var(--t-no); color: var(--t-no-ink); box-shadow: inset 0 0 0 1px var(--t-no-line); }
+.pill.mine { background: var(--t-accent); color: var(--t-on-accent); }
+.pill.wait, .pill.voted { background: var(--t-chip); color: var(--t-chip-ink); }
+.vote-progress { display: flex; flex-direction: column; gap: 4px; }
+.vote-progress .bar { display: block; height: 8px; border-radius: 4px; background: var(--t-row-line); overflow: hidden; }
+.vote-progress .bar i { display: block; height: 100%; background: var(--t-accent); transition: width 0.3s ease; }
+.vote-progress small { color: var(--t-sheet-muted); font-weight: 700; }
+.vote-said-line { margin: 0; border-radius: 12px; padding: 10px 12px; font-weight: 800; text-align: center; }
+.vote-said-line.asked { background: var(--t-note); color: var(--t-note-ink); }
+.vote-said-line.yes { background: color-mix(in srgb, var(--t-yes) 15%, var(--t-row)); color: var(--t-row-ink); }
+.vote-said-line.no { background: color-mix(in srgb, var(--t-no) 15%, var(--t-row)); color: var(--t-row-ink); }
+@media (prefers-reduced-motion: reduce) { .vote-progress .bar i { transition: none; } }
+/* 9ai.4: the vote alert (solid, no timer) and the result rows. */
+.vote-alert-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--t-accent); display: flex; align-items: center; justify-content: center; }
+.vote-alert-icon .icon { width: 34px; height: 34px; }
+.vote-said { display: flex; align-items: center; gap: 8px; font-weight: 800; }
+.vote-now { width: 100%; }
+.vote-rows { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.vote-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-radius: 12px; padding: 8px 12px; font-weight: 800; }
+.vote-row.yes { background: color-mix(in srgb, var(--t-yes) 15%, var(--t-row)); color: var(--t-row-ink); }
+.vote-row.no { background: color-mix(in srgb, var(--t-no) 15%, var(--t-row)); color: var(--t-row-ink); }
+.vote-discs { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.small-title { font-size: 1.1rem; }
+@keyframes stamp { from { transform: scale(2.4) rotate(-10deg); opacity: 0; } }
+
+/* New cards after a swap */
+.card.new-card { box-shadow: 0 0 0 3px var(--t-accent), 0 4px 10px rgba(0, 0, 0, 0.4); position: relative; }
+.card.new-card::after {
+  content: '★';
+  position: absolute; top: -8px; right: -8px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--t-accent); color: var(--ink);
+  font-size: 0.8rem; display: grid; place-items: center;
+}
+
+/* Reaction Tap */
+.tap-start { min-height: 120px; font-size: 1.6rem; }
+.tap-pad {
+  min-height: 52vh;
+  border-radius: 24px;
+  display: grid; place-items: center;
+  font-size: 3rem; font-weight: 900;
+  user-select: none; -webkit-user-select: none;
+  touch-action: none;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 6px rgba(0, 0, 0, 0.15), 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+.tap-pad.wait { background: #c62828; color: #fff; }
+.tap-pad.go { background: #00e676; color: var(--ink); }
+.tap-result { font-size: 3.4rem; font-weight: 900; color: var(--t-accent); }
+
+/* ----- Slice 4: between tricks and rounds ----- */
+
+.bar-right { display: inline-flex; align-items: center; gap: 8px; }
+.bar-right .tag { margin-left: 0; }
+.pause-btn { min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; }
+.pause-btn.on { background: rgba(251, 246, 233, 0.18); }
+
+.banner.ultimate {
+  background: linear-gradient(180deg, rgba(198, 40, 40, 0.35), rgba(198, 40, 40, 0.15));
+  border-color: rgba(224, 83, 61, 0.7);
+}
+
+.name-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.name-chip {
+  min-height: var(--tap); padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(251, 246, 233, 0.12); color: var(--cream);
+  border: 1px solid var(--line);
+  font-weight: 700;
+}
+.name-chip.on { background: var(--t-accent); color: var(--t-on-accent); border-color: var(--t-accent); }
+
+.stepper { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.stepper .step { width: 52px; min-height: 52px; font-size: 1.5rem; padding: 0; }
+.step-value { min-width: 96px; text-align: center; font-size: 1.6rem; font-weight: 900; color: var(--t-accent); }
+.quick {
+  min-height: 40px; min-width: 52px; padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(251, 246, 233, 0.12); color: var(--cream);
+  border: 1px solid var(--line);
+}
+.quick.on { background: var(--t-accent); color: var(--t-on-accent); border-color: var(--t-accent); }
+.center-chips { justify-content: center; }
+
+.trivia h2 { margin: 0; }
+.trivia-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.trivia-list li { display: flex; gap: 10px; align-items: flex-start; }
+.trivia-icon { flex: none; width: 26px; text-align: center; font-size: 1.15rem; }
+table.trivia-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.trivia-table th { text-align: left; font-size: 0.75rem; color: var(--muted); font-weight: 600; padding: 4px 4px; }
+.trivia-table td { padding: 6px 4px; border-top: 1px solid var(--line); vertical-align: top; }
+
+.titles { gap: 6px; }
+.title-line { font-size: 1.1rem; }
+
+/* 9ai.5 (2.36): take-cards. Solid cards and sheets only (no see-through panels). */
+.take-overlay { align-items: center; background: rgba(0, 0, 0, 0.82); }
+.take-card { width: min(88vw, 380px); background: var(--t-sheet); color: var(--t-sheet-ink); border: 3px solid var(--t-accent); border-radius: 20px; padding: 22px 18px 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); }
+.take-pair { display: flex; align-items: center; }
+.take-pair .vote-disc { position: relative; z-index: 1; }
+.take-pair .take-icon-circle { margin-left: -14px; }
+.take-icon-circle { width: 56px; height: 56px; border-radius: 50%; background: var(--t-accent); display: flex; align-items: center; justify-content: center; flex: none; }
+.take-icon-circle .icon { width: 28px; height: 28px; }
+.take-title { font-size: 26px; font-weight: 900; margin: 0; line-height: 1.15; }
+.sheet-head .take-title { font-size: 22px; }
+/* 9al.2 (2.37.1): the target sheet's title sits beside the gold circle, and − / + are dark round buttons. */
+.target-sheet .sheet-head { justify-content: flex-start; position: static; padding: 0; }
+.target-sheet .stepper .step { width: 56px; height: 56px; min-height: 56px; border-radius: 50%; padding: 0; background: var(--t-pill); color: var(--t-pill-ink); border: 0; box-shadow: none; font-size: 1.6rem; font-weight: 900; }
+.target-sheet .stepper .step:disabled { opacity: 0.35; }
+.take-sub { margin: 0; font-size: 16px; font-weight: 600; color: var(--t-sheet-muted); }
+.take-private { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; background: var(--t-chip); border-radius: 999px; padding: 4px 12px; color: var(--t-chip-ink); }
+.take-private .icon { width: 14px; height: 14px; }
+.take-give { width: 100%; background: var(--t-yes); color: var(--t-yes-ink); }
+.take-give-small { min-height: 44px; padding: 0 16px; background: var(--t-yes); color: var(--t-yes-ink); border: 0; border-radius: 999px; font-weight: 800; }
+.btn-outline-no { width: 100%; background: var(--t-no); color: var(--t-no-ink); border: 2px solid var(--t-no-line); }
+.take-rows { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.take-row { display: flex; align-items: center; gap: 10px; background: var(--t-row); color: var(--t-row-ink); border-radius: 14px; padding: 8px 10px; }
+.take-row b { flex: 1; text-align: left; }
+.take-statuses { gap: 8px; }
+.take-status { display: flex; align-items: center; gap: 10px; background: var(--t-tile); color: var(--t-tile-ink); border-radius: 14px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3); padding: 10px 12px; }
+.take-status.mine { border: 2px solid var(--t-accent); }
+.take-status-text { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left; font-weight: 700; }
+.take-sheet-overlay { align-items: flex-end; }
+.take-sheet { width: 100%; max-width: 520px; margin: 0 auto; background: var(--t-sheet); color: var(--t-sheet-ink); border-radius: 22px 22px 0 0; padding: 10px 16px 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.4); }
+.take-grab { width: 44px; height: 5px; border-radius: 3px; background: #b9b09a; align-self: center; }
+.sheet-head { display: flex; align-items: center; gap: 12px; }
+.sheet-rows { display: flex; flex-direction: column; gap: 8px; }
+.sheet-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; background: var(--t-row); color: var(--t-row-ink); border: 2px solid transparent; border-radius: 14px; padding: 8px 12px; text-align: left; }
+.sheet-row:active { border-color: var(--t-accent); }
+.sheet-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ask-chip { display: inline-flex; align-items: center; gap: 4px; background: var(--t-accent); color: var(--t-on-accent); border-radius: 999px; padding: 6px 12px; font-weight: 800; }
+.ask-chip .icon { width: 14px; height: 14px; }
+.take-mine { align-items: center; }
+.private-note { border-color: var(--t-accent); }
+.private-note p { margin: 0; }
+
+.pause-req { display: flex; flex-direction: column; gap: 8px; }
+
+.pause-overlay { align-items: center; z-index: 36; background: rgba(0, 0, 0, 0.97); }
+.pause-box {
+  width: min(90vw, 400px);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  text-align: center;
+}
+.pause-box h1 { margin: 0; font-size: 2.4rem; color: var(--t-accent); }
+.pause-icon { font-size: 3.4rem; }
+.pause-clock { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pause-box .big { width: 100%; }
+
+/* "Exit Pubby?" sheet (back gesture on the main menu) */
+.exit-sheet h2 { margin: 0 0 4px; }
+
+/* ----- Network screens: QR codes, scanning (netlobby.ts) ----- */
+
+.net-big { font-size: 1.25rem; font-weight: 700; }
+.net-big.ok { color: #9be39b; }
+.net-big.bad { color: var(--t-danger-ink); }
+.net-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.qr { width: min(86vw, 380px); align-self: center; background: #fff; border-radius: 12px; padding: 4px; }
+.qr svg { display: block; width: 100%; height: auto; }
+.scan-box { position: relative; width: min(86vw, 380px); aspect-ratio: 1; align-self: center; border-radius: 14px; overflow: hidden; background: #000; }
+.scan-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.scan-frame { position: absolute; inset: 12%; border: 3px solid var(--t-accent); border-radius: 12px; box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.35); pointer-events: none; }
+/* Goodbye screen after Exit Pubby (v1.4) */
+.screen.bye { justify-content: center; gap: 16px; text-align: center; }
+.screen.bye h1 { margin: 0 0 8px; }
+
+/* v1.5: no pinch zoom on any part of the screen. touch-action isn't
+   inherited, and a scrolling area (quick rules, hand, lists) starts its own
+   chain, so the html/body rule alone let some spots zoom in Samsung
+   Internet. More specific rules (the Reaction Tap pad: none) still win. */
+*, *::before, *::after { touch-action: pan-x pan-y; }
+
+/* Sound button and sheet (PROJECT.md 12b) */
+.sound-btn {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top));
+  right: calc(max(10px, calc(50% - 250px)) + 50px);
+  width: 42px; min-height: 42px; height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  z-index: 39; /* above pop-ups and the pause screen: sound can be changed any time */
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+.top-bar, .game-bar { padding-right: 98px; }
+.sound-row { padding: 6px 0 10px; border-bottom: 1px solid var(--t-row-line); }
+.sound-sheet .muted { color: var(--t-sheet-muted); }
+.vol-line { display: flex; align-items: center; gap: 10px; min-height: var(--tap); }
+.vol-line.off { opacity: 0.4; }
+.vol-slider { flex: 1; min-width: 0; height: 36px; accent-color: var(--t-accent); }
+.vol-num { width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
+.sound-note { color: var(--t-sheet-muted); margin: 10px 0 0; }
+.sound-overlay { z-index: 45; }
+/* Room for the sound and ? buttons on small phones: keep words on one line, wrap the bar if needed. */
+.game-bar { flex-wrap: wrap; gap: 6px; }
+.game-bar button, .bar-right > * { white-space: nowrap; }
+.game-bar > .ghost { padding: 0 10px; }
+.game-bar .pause-btn { padding: 0 10px; }
+
+/* End-of-trick animation: taps wait until the cards have moved */
+.anim-block { position: fixed; inset: 0; z-index: 34; }
+/* 2.34.6 (CODE.md 9ah.1): the round's last trick waits on the felt; the table is one big button. */
+.final-trick { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; cursor: pointer; }
+.final-trick .final-hint {
+  position: absolute; left: 50%; top: 18%; translate: -50% 0; z-index: 7; margin: 0;
+  padding: 6px 14px; border-radius: 999px; background: var(--t-pill); color: var(--t-pill-ink);
+  font-weight: 700; pointer-events: none; white-space: nowrap; animation: final-hint-pulse 1.6s ease-in-out infinite;
+}
+@keyframes final-hint-pulse { 50% { opacity: 0.65; } }
+@media (prefers-reduced-motion: reduce) { .final-trick .final-hint { animation: none; } }
+
+/* Shuffle before the deal: the deck splits in two and riffles back together, once (9bp.E, 4.2.0) */
+.deck.shuffling .card-back { transform: none; }
+.deck.shuffling .card-back.l { animation: riffle-l 0.85s ease-in-out 1 both; animation-delay: calc(var(--k) * 35ms); }
+.deck.shuffling .card-back.r { animation: riffle-r 0.85s ease-in-out 1 both; animation-delay: calc(var(--k) * 35ms + 18ms); }
+@keyframes riffle-l {
+  0% { transform: translate(0, 0) rotate(0); }
+  30%, 50% { transform: translate(-46px, 6px) rotate(-12deg); }
+  100% { transform: translate(0, 0) rotate(0); }
+}
+@keyframes riffle-r {
+  0% { transform: translate(0, 0) rotate(0); }
+  30%, 50% { transform: translate(46px, 6px) rotate(12deg); }
+  100% { transform: translate(0, 0) rotate(0); }
+}
+@media (prefers-reduced-motion: reduce) { .deck.shuffling .card-back { animation: none; } }
+
+/* HAHAHA! (final two, higher last card): the SLAP! style in green and purple, wobbling */
+.popup.slap.haha {
+  background: var(--t-haha-burst);
+}
+.popup.haha .slap-word { color: var(--t-haha-ink); font-size: clamp(2.3rem, 12vw, 3rem); animation: haha-wobble 0.34s ease-in-out 4; }
+@keyframes haha-wobble { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(4deg) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .popup.haha .slap-word { animation: none; } }
+/* 2.34.6 (CODE.md 9ah.3): "You are the Ultimate Badboy!!" The SLAP! burst in black and gold. */
+.popup.slap.badboy {
+  background: var(--t-haha-burst);
+}
+.badboy-pre { font-size: 1.05rem; font-weight: 800; background: var(--t-pill); color: var(--t-pill-ink); border-radius: 999px; padding: 3px 12px; }
+.popup.badboy .slap-word { font-size: clamp(2.2rem, 11vw, 3.4rem); text-align: center; color: var(--t-haha-ink); line-height: 1.05; animation: badboy-throb 0.5s ease-in-out 3; }
+/* 2.34.6: a forfeit. The SLAP! burst in grey and red, PATHETIC!!! in capitals. */
+.popup.slap.pathetic {
+  background: var(--t-haha-burst);
+}
+.popup.pathetic .pathetic-word { font-size: clamp(2.2rem, 11vw, 3.4rem); color: var(--t-haha-ink); text-transform: uppercase; animation: badboy-throb 0.5s ease-in-out 3; }
+@media (prefers-reduced-motion: reduce) { .popup.pathetic .pathetic-word { animation: none; } }
+@keyframes badboy-throb { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(-3deg) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .popup.badboy .slap-word { animation: none; } }
+
+
+/* ---- Less text (2026-11-08): line icons, one style everywhere ---- */
+.ic { display: inline-flex; width: 1.15em; height: 1.15em; vertical-align: -0.2em; flex: none; }
+.ic svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ic svg .f { fill: currentColor; stroke: none; }
+.ic.xl { font-size: 1.9rem; }
+.rules-btn .ic, .sound-btn .ic { font-size: 1.3rem; }
+
+/* G1: top bar as icons */
+.game-bar { justify-content: flex-start; gap: 8px; flex-wrap: nowrap; }
+.icon-btn {
+  width: 42px; min-height: 42px; height: 42px; padding: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25); color: var(--cream);
+  display: inline-grid; place-items: center;
+}
+.icon-btn .ic { font-size: 1.25rem; }
+.icon-btn.on { background: var(--t-accent); color: var(--t-on-accent); }
+/* Round chip: a fixed circle the same size as the menu button, so it never stretches the top bar (2.10). */
+.round-chip {
+  flex: none; box-sizing: border-box;
+  width: 42px; min-width: 42px; height: 42px; min-height: 42px; padding: 0; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--t-chip); color: var(--t-chip-ink); box-shadow: inset 0 0 0 1px var(--t-chip-line); font-weight: 800; white-space: nowrap;
+  position: relative; /* 9aj.5 (2.36): the target badge sits on the chip's corner */
+}
+.round-chip.on { background: var(--t-accent); color: var(--t-on-accent); }
+/* 9aj.5 (2.36): the round note under the top bar. */
+.round-note { display: block; width: 100%; margin: 0 0 6px; padding: 8px 12px; border-radius: 12px; background: var(--t-tile); color: var(--t-tile-ink); font-weight: 700; text-align: center; min-height: 0; }
+/* 9al.1 (2.37.1): the round note floats under the top bar in a transparent layer; the table never moves. */
+.note-layer { position: fixed; inset: 0; z-index: 31; }
+.note-layer > .round-note { position: absolute; left: 12px; right: 12px; top: calc(56px + env(safe-area-inset-top)); width: auto; max-width: 520px; margin: 0 auto; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+html[data-rail="1"] .note-layer > .round-note { left: 64px; top: 8px; }
+/* 9aj.5 (2.36): the target button: gold ring in the top bar, gold icon. */
+.target-btn { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--t-accent) 85%, transparent); color: var(--t-accent); }
+.target-circle { background: var(--t-accent); color: var(--t-on-accent); }
+.target-propose { background: var(--t-accent); color: var(--t-on-accent); width: 100%; }
+
+/* D1 to D3: dealing */
+.info-chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.chip-info {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 34px; padding: 0 12px; border-radius: 999px;
+  background: var(--t-chip); color: var(--t-chip-ink); box-shadow: inset 0 0 0 1px var(--t-chip-line);
+  font-weight: 700; font-size: 0.95rem;
+}
+.chip-info.gold { background: var(--t-accent); color: var(--t-on-accent); }
+button.chip-info { min-height: 34px; }
+.hint { color: var(--muted); margin: 0; }
+.seg { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.seg-btn {
+  min-height: 40px; padding: 0 14px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25); color: var(--t-text); font-weight: 700;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.seg-btn.on { background: var(--t-tab-on); color: var(--t-tab-on-ink); box-shadow: inset 0 -1px 0 var(--t-tab-line); }
+/* 9bb.A (3.7.1): the Computer players choice on the cream sheet. Chosen = filled green with a check; other = outline. */
+.sheet .style-row .seg-btn {
+  flex: 1; max-width: 180px; justify-content: center;
+  background: transparent; color: var(--t-sheet-ink); border: 2px solid var(--t-row-line);
+}
+.sheet .style-row .seg-btn.on { background: var(--t-accent); color: var(--t-on-accent); border-color: var(--t-accent); box-shadow: none; }
+.sheet .style-row .seg-btn .ic { width: 16px; height: 16px; }
+.seat-count { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.mini-back { display: inline-block; width: 9px; height: 13px; border-radius: 2px; background: linear-gradient(160deg, #b71c1c, #7f0000); border: 1.5px solid currentColor; opacity: 0.85; }
+
+/* S1: before the round */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tile {
+  min-height: 96px; padding: 10px 4px; border-radius: 14px;
+  background: var(--t-tile); color: var(--t-tile-ink); box-shadow: inset 0 0 0 1px var(--t-tile-line);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  font-size: 0.9rem; font-weight: 800; text-align: center;
+}
+.tile.go { background: var(--t-accent); }
+.tile.on { box-shadow: 0 0 0 3px var(--t-accent); }
+
+/* T1: target score row */
+.slim-panel { display: flex; flex-direction: column; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 10px; }
+.slim { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.slim .v { color: var(--muted); font-weight: 600; }
+.slim .act { margin-left: auto; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--t-chip); color: var(--t-chip-ink); font-size: 0.9rem; }
+.slim .act.ghost-act { background: transparent; color: var(--t-text); }
+
+/* V1 and W1: votes and swap */
+.vote-q { display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; font-size: 1.5rem; }
+.step-head { text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.step-title { font-size: 1.25rem; font-weight: 800; color: var(--t-accent); display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+
+/* H1 to H3: the felt */
+.felt { position: relative; overflow: hidden; }
+.led-mark { position: absolute; right: 10px; bottom: -22px; font-size: 7rem; line-height: 1; color: rgba(255, 255, 255, 0.1); pointer-events: none; }
+.led-mark.red { color: rgba(255, 120, 120, 0.2); }
+.felt > * { position: relative; }
+.felt > .led-mark { position: absolute; }
+.trick.empty-trick { min-height: 92px; }
+.last-trick { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; border-top: 1px dashed var(--line); padding-top: 6px; }
+.lt-label { color: var(--t-muted); font-size: 0.8rem; margin-right: 2px; }
+.card.tiny-card { width: 26px; aspect-ratio: 5 / 7; border-radius: 4px; padding: 0; gap: 0; animation: none; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
+.card.tiny-card.slapped { box-shadow: 0 0 0 2px var(--danger); }
+.lt-slap { color: var(--t-danger-ink); margin-left: 2px; }
+.play-red { color: #ff8a80; }
+button .play-red, .me-pill.turn-label .play-red, .turn-name .play-red, .pill.mine .play-red { color: var(--t-red-on-accent); }
+
+/* U1 and G3: pop-ups */
+.popup-icon .ic { font-size: 2.6rem; }
+.popup-text { font-weight: 600; }
+.popup-text.places { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.popup .slap-timer { width: 70%; margin-top: 6px; }
+.place {
+  display: inline-grid; place-items: center;
+  min-width: 38px; height: 22px; padding: 0 8px; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 800; color: var(--t-place-ink); background: var(--t-row-line);
+  vertical-align: 1px;
+}
+.place.p1 { background: var(--t-accent); }
+.place.p2 { background: var(--t-place-2); }
+.place.p3 { background: var(--t-place-3); }
+.place.last { background: var(--t-place-4); color: var(--t-place-last-ink); }
+
+/* R1 to R4: results */
+.results-head { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--t-accent); }
+.step-name { font-weight: 800; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.awards { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.awards::-webkit-scrollbar { display: none; }
+.award {
+  flex: none; min-width: 100px; padding: 8px 10px; border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25); color: var(--cream);
+  display: flex; flex-direction: column; gap: 2px; text-align: left; font-weight: 700; font-size: 0.9rem;
+}
+.award b { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+button.award { min-height: 0; }
+.ready-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+button.secondary.on { box-shadow: 0 0 0 3px var(--t-accent); }
+.title-line { display: flex; align-items: center; gap: 6px; }
+
+/* G2: the rules card the ? opened at */
+.flash-topic { animation: flash-topic 1.6s ease-out; border-radius: 6px; }
+@keyframes flash-topic { 0%, 40% { background: color-mix(in srgb, var(--t-accent) 55%, transparent); } 100% { background: transparent; } }
+.md-table { overflow-x: auto; margin: 4px 0 8px; }
+.md-table table { border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.md-table th, .md-table td { padding: 3px 6px; border-bottom: 1px solid rgba(0, 0, 0, 0.12); text-align: center; }
+.md-table th:first-child, .md-table td:first-child { text-align: left; font-weight: 700; }
+.rules-sheet .md h3 { scroll-margin-top: 60px; }
+
+/* Network lobby (netlobby.ts, Phase 4 slice 1) */
+.netlobby .big .ic, .home .big .ic { vertical-align: -3px; }
+.netlobby .seat-top .chip-info { flex: none; }
+.chip-info.lost { background: var(--t-no); color: var(--t-no-ink); }
+.netlobby .net-big .ic { vertical-align: -2px; }
+
+/* ---- 2.4: the round table (table.ts) ---- */
+.round-table {
+  position: relative; margin: 2px auto; /* width and height come from tableBox (CODE.md 9w.2) */
+  /* 9an.9 (2.38), option B: a rounded-end table. A dark leather rail (--rail wide, from table.ts) round the felt;
+     the corner radius --tr comes from table.ts too, and every seat sits inside the felt (seatLayout). */
+  background: var(--t-rail);
+  border-radius: var(--tr, 120px); overflow: hidden;
+  /* 9ao: no drop shadow outside the rail: the table slot cut it off and drew a box round the table. */
+  box-shadow: var(--t-rail-edge), var(--t-rail-inner);
+}
+.table-felt {
+  position: absolute; inset: var(--rail, 14px); border-radius: calc(var(--tr, 120px) - var(--rail, 14px));
+  background: var(--t-felt-art), var(--t-felt);
+  box-shadow: var(--t-felt-shade);
+  pointer-events: none;
+}
+/* The stitched line on the rail, just outside the felt. */
+.table-felt::after {
+  content: ''; position: absolute; inset: calc(-0.55 * var(--rail, 14px)); border-radius: calc(var(--tr, 120px) - 0.45 * var(--rail, 14px));
+  border: 1px solid var(--t-stitch);
+}
+/* The led-suit mark is faint, behind the pile. No wooden oval any more. */
+.table-oval { position: absolute; inset: 0; pointer-events: none; }
+.table-oval .led-mark { position: absolute; left: 50%; top: 50%; right: auto; bottom: auto; translate: -50% -50%; font-size: 9rem; opacity: 0.18; }
+/* The trick: a messy pile in the middle, newest on top (CODE.md 9u Part E4). */
+.trick-pile { position: absolute; left: 50%; top: 45%; width: 0; height: 0; z-index: 2; }
+.trick-pile .table-play { left: 0; top: 0; }
+.trick-pile .card.small-card { width: calc(5 * var(--u, 11px)); }
+.trick-play.newest .card { box-shadow: 0 0 0 2px var(--t-accent), 0 3px 8px rgba(0, 0, 0, 0.4); }
+/* Another player's hand: a fan of card backs at the edge (CODE.md 9u Part E3). */
+.edge-fan { position: absolute; width: 0; height: 0; z-index: 1; }
+.edge-back {
+  position: absolute; left: 0; top: 0; width: var(--bw, 44px); height: var(--bh, 62px);
+  border-radius: 6% / 4.3%; border: 0;
+  background: var(--t-back-img) center / 100% 100% no-repeat, var(--t-back);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+.table-middle { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 1; }
+.table-middle .deck { width: 54px; height: 75px; }
+.table-middle .deck .card-back { width: 54px; height: 75px; border-width: 2px; }
+.table-middle .deck-count { font-size: 0.85rem; padding: 1px 8px; }
+/* ---- 2.28 (CODE.md 9w.1): quiet seats. The fan is the seat: no box, no background. All sizes come from --u, --bw, --bh. ---- */
+.table-seat { position: absolute; z-index: 3; margin: 0; padding: 0; border: 0; background: none; color: var(--cream); font: inherit; text-align: left; }
+button.table-seat { cursor: pointer; }
+.table-seat.disabled { opacity: 0.4; }
+.seat-quiet .edge-back { border-width: 1.5px; }
+/* Tappable: the fan gets a thin cream outline, the name is full cream (not 70%). */
+.seat-quiet.tappable .edge-back { outline: 1px solid var(--cream); outline-offset: 1px; }
+.seat-quiet.tappable .seat-label { opacity: 1; }
+/* Whose turn: gold fan glow and gold name. */
+.seat-quiet.turn .edge-back { border-color: var(--t-accent); box-shadow: none; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--t-accent) 55%, transparent)); }
+.seat-quiet.turn .table-name { color: var(--t-accent); }
+.seat-quiet.away .table-name { color: var(--danger); }
+/* Out of the round: no fan, no bubble; the name stays at half strength with its place. */
+.seat-quiet.out .seat-label { opacity: 0.5; }
+.seat-bubble {
+  position: absolute; translate: -50% -50%;
+  width: auto; min-width: calc(2 * var(--u, 11px)); height: calc(2 * var(--u, 11px)); padding: 0 0.25em; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 999px; background: var(--t-row); color: var(--t-row-ink);
+  font-size: calc(1.05 * var(--u, 11px)); font-weight: 800; line-height: 1;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+/* 9ac.3 (2.33): the seat's initial disc, with the card count as a badge on its corner. */
+.seat-disc {
+  position: absolute; translate: -50% -50%; box-sizing: border-box;
+  width: calc(2.6 * var(--u, 11px)); height: calc(2.6 * var(--u, 11px)); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--t-row); color: var(--t-row-ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  z-index: 2; /* 9ad.1 (2.34): drawn over the edge fan of card backs */
+}
+.seat-initial { font-weight: 800; line-height: 1; font-size: calc(1.2 * var(--u, 11px)); white-space: nowrap; }
+.seat-initial.two { font-size: calc(1 * var(--u, 11px)); }
+.seat-initial.three { font-size: calc(0.8 * var(--u, 11px)); }
+.seat-disc .disc-count {
+  position: absolute; top: calc(-0.75 * var(--u, 11px));
+  min-width: calc(1.5 * var(--u, 11px)); height: calc(1.5 * var(--u, 11px)); padding: 0 0.2em; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; border-radius: 999px;
+  background: var(--t-pill); color: var(--t-pill-ink); font-size: calc(0.85 * var(--u, 11px)); font-weight: 800; line-height: 1;
+}
+.seat-disc .disc-count.at-right { right: calc(-0.75 * var(--u, 11px)); }
+.seat-disc .disc-count.at-left { left: calc(-0.75 * var(--u, 11px)); }
+.seat-quiet.turn .seat-disc { box-shadow: 0 0 0 3px var(--t-accent), 0 0 10px 2px color-mix(in srgb, var(--t-accent) 55%, transparent); }
+/* 9ai.6 (2.36), idea 1: someone else's turn. A bigger disc with a slowly pulsing gold ring, "Ben's turn", the others faded. */
+.seat-quiet.turn .seat-disc { transform: scale(1.25); animation: turn-ring 1.6s ease-in-out infinite; }
+.turn-name { background: var(--t-accent); color: var(--t-on-accent); border-radius: 999px; padding: 2px 8px; }
+.table-seat.not-turn { opacity: 0.5; }
+.me-pill.turn-me { animation: turn-ring 1.6s ease-in-out infinite; }
+@keyframes turn-ring {
+  0%, 100% { box-shadow: 0 0 0 4px var(--t-accent), 0 0 18px 6px var(--t-turn-glow); }
+  50% { box-shadow: 0 0 0 6px var(--t-accent), 0 0 30px 12px color-mix(in srgb, var(--t-accent) 35%, transparent); }
+}
+/* 9ai.6, idea 3: your own turn. The table edge glows, your hand is framed and glows, playable cards lift, a pill says what to do. */
+/* 9an.9: your turn: the felt's edge glows gold, just inside the rail. */
+.round-table.your-turn .table-felt { box-shadow: inset 0 0 0 3px var(--t-accent), inset 0 0 26px color-mix(in srgb, var(--t-accent) 35%, transparent); }
+/* 9aj.4 (2.36): no frame. A gold glow sits under the fan, and the cards stay on top of it. */
+.hand-section.your-turn { position: relative; }
+.hand-section.your-turn::before {
+  content: ''; position: absolute; left: -8%; right: -8%; bottom: -4%; height: 85%; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 60%, color-mix(in srgb, var(--t-accent) 70%, transparent), color-mix(in srgb, var(--t-accent) 28%, transparent) 45%, color-mix(in srgb, var(--t-accent) 0%, transparent) 70%);
+  pointer-events: none; z-index: 0; animation: hand-glow 1.8s ease-in-out infinite;
+}
+.hand-section.your-turn .hand.fan { z-index: 1; }
+@keyframes hand-glow {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+/* 9aj.4 (2.36): your name pill on your turn: gold, with the turn words. */
+.me-pill.turn-label { background: var(--t-accent); color: var(--t-on-accent); font-weight: 900; }
+.hand-section.your-turn .card.playable { translate: 0 -10px; box-shadow: 0 0 0 2px var(--t-accent), -2px 6px 10px rgba(0, 0, 0, 0.4); }
+@media (prefers-reduced-motion: reduce) {
+  .seat-quiet.turn .seat-disc, .me-pill.turn-me, .hand-section.your-turn::before { animation: none; }
+}
+.seat-quiet.away .seat-disc { box-shadow: 0 0 0 3px var(--danger); }
+.seat-quiet.out .seat-disc { opacity: 0.5; }
+.seat-label {
+  position: absolute; display: inline-flex; align-items: center; gap: 0.25em;
+  max-width: calc(9 * var(--u, 11px)); white-space: nowrap;
+  font-size: max(10px, var(--u, 11px)); font-weight: 600; line-height: 1.2;
+  color: var(--cream); opacity: 0.7; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+  /* 9ad.1 (2.34): stays readable on top of red card backs */
+  z-index: 2; background: rgba(0, 0, 0, 0.45); padding: 1px 6px; border-radius: 999px;
+}
+.table-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.seat-label .seat-host { position: static; font-size: 0.85em; color: var(--t-accent); }
+.seat-label .seat-bot { width: 0.9em; height: 0.9em; }
+.seat-dealer {
+  display: inline-grid; place-items: center; flex: none;
+  width: 1.5em; height: 1.5em; border-radius: 50%;
+  background: var(--t-accent); color: var(--t-on-accent); font-size: 0.75em; font-weight: 800; line-height: 1;
+}
+.seat-away { color: var(--danger); font-weight: 700; font-size: 0.85em; }
+/* 9ai.3 (2.36): a flipping gold hourglass by a busy player's name (no words). */
+.seat-busy { display: inline-flex; color: var(--t-accent); font-size: 0.9em; animation: busy-flip 2.4s ease-in-out infinite; }
+.seat-busy .icon { width: 1em; height: 1em; }
+@keyframes busy-flip { 0%, 40% { rotate: 0deg; } 50%, 90% { rotate: 180deg; } 100% { rotate: 180deg; } }
+@media (prefers-reduced-motion: reduce) { .seat-busy { animation: none; } }
+/* Your own seat: a small pill at the bottom centre of the felt. */
+.me-pill {
+  translate: -50% -50%; box-sizing: border-box;
+  min-width: calc(9 * var(--u, 11px)); height: calc(2.2 * var(--u, 11px)); padding: 0 0.6em;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 2px solid var(--t-plate-line); border-radius: var(--t-plate-radius); background: var(--t-plate-bg);
+  color: var(--t-plate-text); white-space: nowrap; font-size: max(11px, calc(1.1 * var(--u, 11px))); font-weight: 600;
+}
+button.me-pill { background: var(--t-pill); color: var(--t-pill-ink); }
+.me-pill.turn { border-color: var(--t-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--t-accent) 35%, transparent); }
+.me-pill .pill-label { display: inline-flex; align-items: center; gap: 0.3em; min-width: 0; }
+.me-pill .table-name { max-width: calc(5 * var(--u, 11px)); }
+.pill-count { font-weight: 800; }
+.me-pill .place-badge { font-size: 0.9em; }
+.table-play { position: absolute; translate: -50% -50%; z-index: 2; }
+.table-waste { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+/* The waste pile sits in the bottom-right corner of the felt (CODE.md 9u Part E5). */
+.table-waste.corner { position: absolute; right: 16px; bottom: 16px; z-index: 3; }
+/* 9an.9: inside the table, the waste pile's right and bottom come from table.ts (wasteBox). */
+.table-waste .waste-pile { width: 34px; height: 48px; border-radius: 5px; box-shadow: 2px 2px 0 var(--t-back-edge), 4px 4px 0 var(--t-back-edge); } /* 9bl.G.A: theme card-back edge, not red */
+.waste-count { font-weight: 800; font-size: 0.85rem; background: rgba(0, 0, 0, 0.35); border-radius: 999px; padding: 0 8px; }
+.place-badge { background: var(--t-accent); color: var(--t-on-accent); border-radius: 999px; padding: 0 7px; font-weight: 800; font-size: 0.72rem; }
+.seat-chip.out .place-badge { opacity: 1; }
+
+/* 2.4: another phone's reaction rises from the sender's seat */
+.float-react {
+  position: fixed; z-index: 60; pointer-events: none;
+  translate: -50% -50%;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  max-width: 150px; padding: 6px 10px; border-radius: 14px;
+  background: var(--t-row); color: var(--t-row-ink); text-align: center;
+  font-weight: 800; font-size: 0.95rem; line-height: 1.15;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  animation: react-rise 2.6s ease-out forwards;
+}
+.float-react.emoji .float-react-text { font-size: 2rem; line-height: 1; }
+/* 9ad.5 (2.34): the typing bar, above the reactions button; hidden until the sheet is open. */
+.msg-bar { position: fixed; left: 8px; right: 8px; bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); z-index: 60; display: none; gap: 6px; }
+.msg-bar.open { display: flex; }
+.msg-bar input { flex: 1; min-width: 0; font-size: 16px; /* 16px stops iPhone zooming in on focus */ padding: 10px 12px; border-radius: 999px; border: 1px solid var(--t-text); background: rgba(0, 0, 0, 0.55); color: var(--t-text); }
+.msg-bar button { border-radius: 999px; padding: 0 16px; }
+.float-react.msg { max-width: 70vw; white-space: normal; animation-duration: 4s; }
+.float-react-name { font-size: 0.72rem; font-weight: 700; opacity: 0.7; }
+@keyframes react-rise {
+  0% { transform: translateY(10px) scale(0.6); opacity: 0; }
+  12% { transform: translateY(0) scale(1.05); opacity: 1; }
+  70% { transform: translateY(-46px) scale(1); opacity: 1; }
+  100% { transform: translateY(-90px) scale(0.95); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .float-react { animation: fade 2.6s ease-out reverse forwards; } }
+
+/* 2.4: the host is deciding / setting up (other phones) */
+.host-line {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(0, 0, 0, 0.3); border: 2px solid var(--t-accent); border-radius: var(--radius);
+  padding: 10px 14px; font-weight: 600; text-align: left;
+}
+.host-line .ic { color: var(--t-accent); flex: none; animation: host-wait 2.4s ease-in-out infinite; }
+@keyframes host-wait { 0%, 40% { rotate: 0deg; } 50%, 90% { rotate: 180deg; } 100% { rotate: 180deg; } }
+@media (prefers-reduced-motion: reduce) { .host-line .ic { animation: none; } }
+
+/* Computer players (CODE.md 9m.5, 9m.7; version 2.7): "thinking…" on a seat, and the setup screen. */
+.seat-chip.thinking { box-shadow: 0 0 0 2px var(--t-accent); }
+/* 2.28 (CODE.md 9w.1): three dots after the name, fading in turn; still with reduced motion. */
+.think-dots { display: inline-flex; gap: 2px; color: var(--t-accent); font-size: 0.9em; line-height: 1; }
+.think-dots .dot { animation: think-dot 1.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.2s); opacity: 0.25; }
+@keyframes think-dot {
+  0%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .think-dots .dot { animation: none; opacity: 0.7; }
+}
+
+/* 2.28 (CODE.md 9w.4): any screen. The game screen is wider than the 520 px menu column. */
+.screen.game {
+  max-width: min(100vw, 1100px);
+  padding-left: calc(8px + var(--sal));
+  padding-right: calc(8px + var(--sar));
+}
+/* Landscape: top bar, table and hand in one column with no page scroll (CODE.md 9w.4 rule 4). */
+@media (orientation: landscape) {
+  .screen.game { height: 100vh; height: 100dvh; box-sizing: border-box; padding-top: calc(4px + var(--sat)); padding-bottom: 0; gap: 6px; overflow: hidden; }
+  .screen.game .game-bar { height: 48px; flex: none; }
+  .screen.game .game-bar .icon-btn, .screen.game .game-bar .round-chip { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+  .screen.game .round-table { flex: none; }
+}
+/* 2.29 (CODE.md 9x.2, 9x.3): the game screen is one fixed screen; nothing scrolls.
+   Rows: the table (takes what is left), the hand (fixed height), the action bar. */
+.screen.game.fixed {
+  height: 100vh; height: 100dvh; box-sizing: border-box; overflow: hidden;
+  gap: 6px;
+  padding-top: calc(4px + var(--sat));
+  padding-bottom: calc(4px + var(--sab));
+  padding-left: calc(8px + var(--sal));
+  padding-right: calc(8px + var(--sar));
+}
+.screen.game.fixed .game-bar { height: 48px; flex: none; }
+.screen.game.fixed .game-bar .icon-btn, .screen.game.fixed .game-bar .round-chip { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+/* Stages that are not framed scroll inside this box; the page itself never scrolls in a game (2.29). */
+.game-scroll { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+/* 2.31 (CODE.md 9aa Part C): the round-start buttons sit on one line each ("Deal again?", "Start"). */
+.round-buttons { width: 100%; display: flex; gap: 8px; flex-wrap: nowrap; }
+.round-buttons button { white-space: nowrap; min-height: 44px; padding: 0 12px; font-size: 1rem; }
+/* 2.30 (CODE.md 9y.3): the notice card sits over the table and waits for OK. */
+/* 9al.3 (2.37.1): the notice dims the whole screen (fixed), and its card is solid cream, so nothing shows through. */
+.notice-overlay { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(0, 0, 0, 0.55); }
+.notice-overlay .notice-card { background: var(--t-sheet); color: var(--t-sheet-ink); border-radius: 18px; padding: 20px 18px; }
+.notice-overlay .notice-card p { color: var(--t-sheet-muted); }
+html[data-rail="1"] .notice-overlay { padding-left: 64px; }
+.notice-card { width: min(100%, 340px); display: flex; flex-direction: column; align-items: stretch; gap: 10px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); }
+.notice-title { font-size: 1.3rem; line-height: 1.2; }
+.notice-card .big { width: 100%; }
+
+.round-buttons .big, .round-buttons .secondary { min-height: 44px; }
+/* 9aq.18 A: landscape phones (the rail): the round buttons stack, so each label has its full width. */
+html[data-rail="1"] .round-buttons { flex-direction: column; gap: 6px; }
+html[data-rail="1"] .round-buttons > button { width: 100%; min-width: 0; }
+/* 9aq.18 A: tablets (the bottom row is narrow, about 190 px): the same stacking, so both labels fit. */
+@media (min-width: 700px) {
+  .round-buttons { flex-direction: column; gap: 6px; }
+  .round-buttons > button { width: 100%; min-width: 0; }
+}
+.game-frame { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, var(--hand-h, 0px)) auto; row-gap: 6px; }
+/* 9ar.3 (Q): the action row is as tall as its buttons (never shrunk); the hand gives way next; the table takes what is left. */
+.game-table-slot { position: relative; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+/* 9ad.2 (2.34): the away notice floats in the empty band above the "You" pill; it never moves the rows. */
+.game-table-slot > .table-notice {
+  position: absolute; left: 50%; bottom: 22%; translate: -50% 0; z-index: 6;
+  max-width: 80%; margin: 0; padding: 6px 12px; border-radius: 12px;
+  font-size: 0.85rem; line-height: 1.25; text-align: center;
+  background: rgba(60, 22, 16, 0.88); border: 1px solid var(--danger);
+  pointer-events: none; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+/* 2.31.1: visible overflow, so a raised (selected) card at the top of the fan is not cut off. */
+/* 9aj.1 (2.36): one stacking layer for the whole hand, below .game-extra (sheets, take card, pop-ups); the per-card z only orders the fan. */
+.game-hand-slot { position: relative; z-index: 1; min-height: 0; overflow: visible; }
+.game-hand-slot > .hand-section { height: 100%; justify-content: center; }
+/* 2.34.5 (CODE.md 9ag.3 fix 3): portrait keeps the bottom 8 px of the hand row clear for the 😂 button. */
+@media (orientation: portrait) { .game-hand-slot > .hand-section { box-sizing: border-box; padding-bottom: 8px; } }
+.game-hand-slot .handoff.compact { min-height: 0; height: 100%; justify-content: center; padding: 0; }
+.game-hand-slot .handoff.compact .handoff-icon { font-size: 1.6rem; }
+.game-hand-slot .handoff.compact .handoff-name { font-size: 1.7rem; }
+.game-hand-slot .handoff.compact .big { margin-top: 8px; }
+/* 2.31 (CODE.md 9aa Part C): the 😂 button sits bottom-left only, so the left padding is for it and the right is small. */
+/* 9al.5 (2.37.1): the action row is a flex row: the inline 😂 on the left, the buttons fill the rest (no side padding). */
+.game-action-slot { min-height: 0; overflow: hidden; display: flex; flex-direction: row; align-items: center; gap: 8px; padding: 0; }
+.action-main { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+/* 9al.5: the inline 😂 is a plain row item; the floating rules below do not apply to it. */
+.react-inline { position: static; flex: none; width: 48px; height: 48px; min-height: 48px; font-size: 1.4rem; border-width: 2px; z-index: auto; }
+/* 2.31.1 / 9al.5: the round-start buttons fill the action area. */
+.action-main > .round-buttons { width: 100%; }
+/* 2.31 (CODE.md 9aa Part B): with no cards left, Fast forward and Skip sit where the cards were. */
+.hand-actions { height: 100%; display: flex; gap: 10px; align-items: center; justify-content: center; padding: 0 12px; }
+.hand-actions button { flex: 1; max-width: 220px; min-height: 48px; }
+@media (max-width: 339px) { .hand-actions { flex-direction: column; } }
+.action-main .play-bar { position: static; margin: 0; width: 100%; }
+.action-main h2 { font-size: 1rem; }
+/* Panels over the bottom of the table: they scroll inside themselves and never push the rows. */
+.game-extra { position: absolute; left: 8px; right: 8px; bottom: 8px; max-height: 70%; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; z-index: 6; }
+.game-extra > .panel, .game-extra > .note { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
+/* 2.31 (CODE.md 9aa Part C item 5): on the round-start screen the panels sit at the top of the table. */
+.game-extra.at-top { top: 8px; bottom: auto; }
+/* 9bw.X item 1 (5.2.2): a sheet open over the table is above the scene canvas (25), below the menu (32) and pop-ups (35). */
+.game-extra.has-sheet { z-index: 30; }
+/* 9bw.Y item 1 (5.2.3): the panels over the table are solid, in every style (the sheet's colours); the notes too. */
+.game-extra > .panel { background: var(--t-sheet); color: var(--t-sheet-ink); }
+.game-extra > .panel .muted { color: var(--t-sheet-muted); }
+.game-extra > .note { background: var(--t-note); color: var(--t-note-ink); }
+.game-extra > .note.warn { background: color-mix(in srgb, var(--danger) 18%, var(--t-note)); }
+/* 9bw.Y item 1: the pick-up panel: a centred heading, and both buttons full width (Forfeit under the pick-up one). */
+.game-extra > .choice h2 { text-align: center; margin: 0; }
+.game-extra > .choice > button { width: 100%; }
+/* 2.31 (CODE.md 9aa Part C): the top-bar chips (jokers, hidden decks) during the deal. */
+.game-bar .bar-chip { min-height: 36px; padding: 0 9px; font-size: 0.9rem; }
+.tile span { overflow-wrap: anywhere; }
+.frame-col { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.frame-col .big { width: min(100%, 360px); }
+.deal-bar { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+/* 2.34 fix: the deal bar spans the whole action area, so Manual, Auto and Deal all fit on one row on a phone. */
+.action-main > .deal-bar { width: 100%; margin: 0; }
+.deal-bar .seg-btn { padding: 0 6px; font-size: 0.9rem; }
+/* The last trick, in the felt's top-left corner (CODE.md 9x.2 rule 3). Sized by --u, like the table. */
+.table-last { position: absolute; z-index: 3; }
+.lt-corner { position: relative; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: var(--cream); cursor: pointer; text-align: left; }
+.lt-corner .lt-label { position: absolute; left: 0; top: 0; color: var(--cream); opacity: 0.85; font-size: calc(1 * var(--u, 11px)); line-height: 1.2; }
+/* 2.31 (CODE.md 9aa Part D): each card sits --step further along (set by the table), so its corner shows. */
+.lt-corner .lt-card { position: absolute; top: calc(1.3 * var(--u, 11px)); left: calc(var(--i, 0) * var(--step, 17.6px)); width: calc(3.6 * var(--u, 11px)); }
+/* The corner number and suit are sized from the card, so they sit in the same corner of every card. */
+.lt-corner .lt-slap { position: absolute; top: calc(1.3 * var(--u, 11px)); color: var(--danger); }
+.card.tiny-card.lt-card.slapped { box-shadow: 0 0 0 2px var(--danger); }
+.last-sheet .last-big { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 8px 0 4px; }
+.last-big-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.85rem; }
+.last-big-card { width: 96px; }
+.slapped-name { color: var(--danger); font-weight: 700; }
+/* The game screen used to pad its bottom for a sticky button; the bar is in the layout now. */
+.screen.game.fixed.game { padding-bottom: calc(4px + var(--sab)); }
+@media (orientation: landscape) {
+  .screen.game.fixed { gap: 4px; padding-top: calc(4px + var(--sat)); padding-bottom: calc(4px + var(--sab)); }
+  .screen.game.fixed .game-bar { height: 40px; }
+  .screen.game.fixed .game-bar .icon-btn, .screen.game.fixed .game-bar .round-chip { width: 36px; height: 36px; min-width: 36px; min-height: 36px; }
+  /* 2.29 landscape (CODE.md 9x.3): the action bar is a column at the right of the hand. */
+  .game-frame { row-gap: 4px; grid-template-columns: minmax(0, 1fr) var(--side-w, 0px); grid-template-rows: minmax(0, 1fr) minmax(0, var(--hand-h, 0px)); }
+  .game-table-slot { grid-column: 1 / -1; grid-row: 1; }
+  .game-hand-slot { grid-column: 1; grid-row: 2; }
+  /* 9al.5 (2.37.1): the action column: the inline 😂 at its top (centred), then the buttons. */
+  .game-action-slot { grid-column: 2; grid-row: 2; padding: 0 4px; flex-direction: column; justify-content: center; }
+  .action-main { width: 100%; }
+  /* 2.34.5 (CODE.md 9ag.3 fix 2): buttons in the column keep their normal height, centred, not stretched. */
+  .action-main > button, .action-main > .grow { flex: none; height: auto; align-self: stretch; }
+  /* The deal controls wrap inside the column (Manual / Auto / Deal all), never cut off. */
+  .action-main > .deal-bar .seg { flex-wrap: wrap; }
+  html[data-side="1"] .react-inline { align-self: center; }
+  /* No hand on this screen (dealing, round start): the action row uses the whole width; the 😂 sits at its top. */
+  .game-frame:has(> .game-hand-slot:empty) .game-action-slot { grid-column: 1 / -1; }
+  .game-frame > .game-hand-slot:empty { display: none; }
+  html[data-side="1"]:has(.react-inline) .reactions-sheet { right: calc(var(--side-w, 170px) + 12px); bottom: calc(var(--hand-h, 0px) + 12px + env(safe-area-inset-bottom)); }
+}
+.center-row { justify-content: center; align-items: center; }
+.center-row .grow { text-align: center; }
+.stat-title { display: flex; align-items: center; gap: 6px; margin: 14px 0 4px; font-size: 1rem; }
+
+/* Single player setup (slice C): one row per computer player, name field and level chip. */
+.bot-list { display: grid; gap: 8px; margin: 8px 0; }
+.bot-row { display: flex; align-items: center; gap: 8px; }
+.bot-row input { flex: 1; min-width: 0; }
+.bot-row .ic { flex: none; }
+.seat-bot { width: 0.85em; height: 0.85em; vertical-align: -0.1em; opacity: 0.85; }
+
+/* Ultimate Round button beside Next round (2.10): one line, same height as the big button, not stretched by it. */
+button.ultimate-btn { align-self: center; white-space: nowrap; flex: none; min-height: 56px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+
+/* Top bar (2.10): the menu button and the round chip keep their round shape; they never shrink in the row. */
+.game-bar > .icon-btn, .game-bar > .round-chip { flex: none; }
+/* 9aj.5 (2.36), checked at 320 px: before round 1 the bar holds menu, R1, pause, target and the jokers chip, and the
+   fixed sound and help buttons sit over its right end. On narrow phones the gaps and the dealing chips shrink to a button's width. */
+@media (max-width: 380px) {
+  .game-bar { gap: 2px; padding-left: 4px; }
+  .game-bar .bar-chip { width: 36px; min-width: 36px; padding: 0; justify-content: center; }
+}
+
+/* ----- 9ak (2.37, CODE.md 9ak.1): tidy-ups ----- */
+
+/* Part A item 1: a sheet that was already open at the last redraw does not replay its entrance. */
+.overlay.seen, .sheet.seen { animation: none; }
+
+/* Part A item 2: the target chip, a gold "First to 10" after the pause button once a target is agreed. */
+.target-chip {
+  flex: none; box-sizing: border-box; height: 32px; min-height: 32px; padding: 0 10px; border-radius: 99px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; align-self: center;
+  border: 1.5px solid var(--t-accent); background: color-mix(in srgb, var(--t-accent) 16%, transparent); color: var(--t-accent);
+  font-size: 13px; font-weight: 800; white-space: nowrap;
+}
+.target-chip.on { background: var(--t-accent); color: var(--t-on-accent); border-color: var(--t-accent); }
+.target-chip .icon { width: 14px; height: 14px; }
+@media (max-width: 380px) { .target-chip .tc-word { display: none; } }
+
+/* Part A item 3: the menu floats as a card over the table (dim layer; tap outside closes it). */
+.menu-layer { position: fixed; inset: 0; z-index: 32; background: rgba(0, 0, 0, 0.35); }
+.menu-layer > .menu {
+  position: absolute; left: 12px; top: calc(56px + env(safe-area-inset-top));
+  width: min(300px, calc(100vw - 24px)); max-height: calc(100dvh - 80px); overflow-y: auto;
+  background: var(--t-sheet); color: var(--t-sheet-ink); border-radius: 16px; padding: 6px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); gap: 0;
+}
+.menu-layer > .menu > button { width: 100%; min-height: 48px; justify-content: flex-start; text-align: left; margin: 0 0 4px; box-shadow: none; border: 0; }
+.menu-layer > .menu > button.secondary { background: var(--t-row); color: var(--t-row-ink); }
+/* The armed "Tap again" row keeps its red fill (the danger class is only set while armed). */
+.menu-layer > .menu > button.danger { background: #c62828; color: #fff; }
+.menu-layer > .menu .muted, .menu-layer > .menu .small { color: var(--t-sheet-muted); padding: 0 10px; }
+/* The menu button stays above the dim layer while the menu is open, so it can close the menu. */
+/* The whole bar rises above the dim layer while the menu is open, so its close button can be tapped. */
+.game-bar.menu-open { position: relative; z-index: 33; }
+html[data-rail="1"] .screen.game.fixed .game-bar.menu-open { position: fixed; z-index: 33; }
+
+/* Part A item 4: your own pill keeps one height with the dealer badge inside it. */
+.me-pill .seat-dealer { width: 22px; height: 22px; font-size: 12px; font-weight: 900; margin-left: 6px; }
+
+/* Part B (9ak.2): the bottom action row: Forfeit (red outline, flag) left of the main button. */
+.action-row { display: flex; align-items: stretch; gap: 8px; width: 100%; }
+.action-row > .grow { flex: 1 1 auto; min-width: 0; }
+/* 9al.6 (2.37.1): Forfeit and Play stay on one line; a long label is cut with an ellipsis, never wrapped. */
+.action-row > button { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 9bl.G.B: the big Play button may take two lines ("Pick a card to lead" was cut at 740x360 and 320 px wide). */
+.action-row > button.big { white-space: normal; line-height: 1.15; padding-left: 6px; padding-right: 6px; }
+.forfeit-btn {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: 112px; min-height: 52px; height: 52px; padding: 0 10px; border-radius: 16px;
+  background: transparent; border: 1.5px solid var(--danger); color: #ff8a75;
+  font-size: 1rem; font-weight: 800; white-space: nowrap;
+}
+.forfeit-btn .icon { width: 18px; height: 18px; }
+.forfeit-btn.armed { background: var(--danger); color: #1b0c08; }
+.action-hint {
+  flex: 1 1 auto; min-width: 0; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; color: var(--t-accent); font-weight: 700; text-align: center; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Part F (9ak.6, 2.37): landscape phones (height 500 or less) keep the buttons in a rail down the left.
+   The table, hand and the action column (Forfeit above Play) fill the rest. Tablets keep the old layout. */
+html[data-rail="1"] .screen.game.fixed {
+  padding-top: calc(8px + var(--sat));
+  padding-bottom: calc(4px + var(--sab));
+  padding-left: calc(64px + var(--sal)); /* the rail (56) and its gap (8) */
+  padding-right: calc(8px + var(--sar));
+  gap: 4px;
+}
+html[data-rail="1"] .screen.game.fixed .game-bar {
+  position: fixed; left: 0; top: 0; bottom: 0; width: 56px; height: auto; z-index: 20;
+  flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; align-items: center; gap: 6px;
+  padding: calc(8px + var(--sat)) 0 8px calc(var(--sal)); box-sizing: border-box;
+  background: var(--t-bg); box-shadow: inset -1px 0 0 var(--t-tile-line);
+}
+html[data-rail="1"] .screen.game.fixed .game-bar > * { flex: none; }
+html[data-rail="1"] .screen.game.fixed .game-bar .icon-btn,
+html[data-rail="1"] .screen.game.fixed .game-bar .round-chip { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+/* The target chip is an icon and the number in the rail (the words are too long for a column). */
+html[data-rail="1"] .screen.game.fixed .game-bar .target-chip { width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0 2px; flex-direction: column; gap: 0; font-size: 12px; border-radius: 12px; }
+html[data-rail="1"] .screen.game.fixed .game-bar .target-chip .icon { width: 12px; height: 12px; }
+html[data-rail="1"] .screen.game.fixed .game-bar .target-chip .tc-word { display: none; }
+/* The quick rules, sound and 😂 buttons sit at the bottom of the rail, one above the other. */
+html[data-rail="1"] .rules-btn { position: fixed; top: auto; right: auto; left: calc(8px + var(--sal)); bottom: 8px; width: 40px; height: 40px; min-height: 40px; z-index: 21; }
+html[data-rail="1"] .sound-btn { position: fixed; top: auto; right: auto; left: calc(8px + var(--sal)); bottom: 56px; width: 40px; height: 40px; min-height: 40px; z-index: 21; }
+html[data-rail="1"] .reactions-toggle { left: calc(8px + var(--sal)); right: auto; bottom: 104px; width: 40px; height: 40px; min-height: 40px; font-size: 1.2rem; border-width: 2px; }
+/* 3.0.6 (9ar.1 B): the typing bar and the reactions sheet start right of the rail, so they never cover the ✕ or 😂. */
+html[data-rail="1"] .msg-bar { left: calc(64px + var(--sal)); right: 8px; }
+html[data-rail="1"] .reactions-sheet { left: calc(64px + var(--sal)); right: 8px; }
+html[data-side="1"] .msg-bar { right: calc(var(--side-w, 170px) + 8px); }
+/* The 😂 button is in the rail now, so the action column has no top padding for it. */
+html[data-rail="1"] .game-action-slot { padding-top: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+html[data-rail="1"] .action-main { justify-content: flex-end; }
+html[data-rail="1"] .game-frame > .game-hand-slot:empty { display: none; }
+/* The action column: Forfeit (44 px) above the main button (52 px), full width. */
+html[data-rail="1"] .action-row { flex-direction: column; gap: 6px; }
+html[data-rail="1"] .action-row > .grow, html[data-rail="1"] .action-row > .action-hint { flex: none; width: 100%; }
+html[data-rail="1"] .forfeit-btn { width: 100%; height: 44px; min-height: 44px; }
+/* Sheets, the menu and pop-ups sit to the right of the rail. */
+html[data-rail="1"] .overlay { padding-left: 64px; }
+html[data-rail="1"] .sheet { max-height: calc(100dvh - 16px); }
+html[data-rail="1"] .menu-layer > .menu { left: 64px; top: 8px; }
+
+/* Part D (9ak.4): results screen B. A column: the scrolling body, then a fixed footer that never moves. */
+.results-frame { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.results-scroll { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-bottom: 8px; }
+.results-footer {
+  flex: none; display: flex; flex-direction: column; gap: 10px;
+  background: var(--t-bg); border-radius: 22px 22px 0 0; box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 var(--t-tile-line);
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+}
+/* Winner card: 92px, the trophy in a gold circle, the round label, the winner and your place. */
+.win-card {
+  flex: none; display: flex; align-items: center; gap: 12px; min-height: 92px; box-sizing: border-box;
+  padding: 12px 14px; border-radius: 18px; background: var(--t-tile); color: var(--t-tile-ink); box-shadow: inset 0 0 0 1px var(--t-tile-line);
+}
+.win-trophy {
+  flex: none; display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--t-accent); color: var(--t-on-accent);
+}
+.win-trophy .icon { width: 28px; height: 28px; }
+.win-text { display: flex; flex-direction: column; min-width: 0; }
+.win-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--t-muted); }
+.win-name { font-size: 22px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+.win-you { color: var(--t-muted); font-size: 14px; font-weight: 700; }
+/* Tabs: a segmented control; the chosen one is a cream pill. */
+.results-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--t-tile); box-shadow: inset 0 0 0 1px var(--t-tile-line); }
+.results-tab {
+  flex: 1; min-height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--t-muted);
+  font-weight: 700; font-size: 0.95rem;
+}
+.results-tab.on { background: var(--t-tab-on); color: var(--t-tab-on-ink); box-shadow: inset 0 -1px 0 var(--t-tab-line); }
+/* 9bp.C (4.2.0): the Stats sheet is cream, so its tab bar uses the sheet's ink (not the dark results tile). */
+html[data-theme] .sheet .results-tabs { background: color-mix(in srgb, var(--t-sheet-ink) 8%, transparent); box-shadow: none; }
+html[data-theme] .sheet .results-tab { color: var(--t-sheet-muted); }
+html[data-theme] .sheet .results-tab.on { background: var(--t-accent); color: var(--t-on-accent); box-shadow: none; }
+/* 9bp.H (4.2.0): the score table inside the Stats sheet uses the sheet's cream and ink, not the dark page colours. */
+html[data-theme] .sheet .score-sheet { background: transparent; border-color: color-mix(in srgb, var(--t-sheet-ink) 15%, transparent); }
+html[data-theme] .sheet .score-sheet table.results td, html[data-theme] .sheet .score-sheet table.results th { color: var(--t-sheet-ink); }
+html[data-theme] .sheet .score-sheet table.results th { color: var(--t-sheet-muted); }
+html[data-theme] .sheet .score-sheet table.results th:nth-child(2), html[data-theme] .sheet .score-sheet table.results td:nth-child(2), html[data-theme] .sheet .score-sheet table.results th:last-child, html[data-theme] .sheet .score-sheet table.results td:last-child { background: var(--t-sheet); }
+html[data-theme] .sheet .score-sheet table.results tr.me-row td { background: color-mix(in srgb, var(--t-accent) 22%, var(--t-sheet)); font-weight: 800; }
+html[data-theme] .sheet .score-sheet table.results td.lost { color: var(--t-danger-ink); }
+/* 9bp.J (4.2.0): Places rows inside the Stats sheet use the sheet's cream and ink (the page colours clashed with it). */
+html[data-theme] .sheet .place-row { background: color-mix(in srgb, var(--t-sheet-ink) 6%, var(--t-sheet)); color: var(--t-sheet-ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t-sheet-ink) 12%, transparent); }
+html[data-theme] .sheet .place-row.mine { background: color-mix(in srgb, var(--t-accent) 22%, var(--t-sheet)); border: 1.5px solid var(--t-accent); }
+html[data-theme] .sheet .place-word, html[data-theme] .sheet .place-pts small { color: var(--t-sheet-muted); }
+html[data-theme] .sheet .place-word.gold { color: var(--t-sheet-ink); }
+/* Places: one row per player, in finishing order; your own row is gold-ringed. */
+.place-list { display: flex; flex-direction: column; gap: 8px; }
+.place-row {
+  display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px; box-sizing: border-box;
+  border-radius: 14px; background: var(--t-tile); color: var(--t-tile-ink); box-shadow: inset 0 0 0 1px var(--t-tile-line);
+}
+.place-row.mine { background: color-mix(in srgb, var(--t-accent) 14%, transparent); border: 1.5px solid color-mix(in srgb, var(--t-accent) 60%, transparent); }
+.place-word { flex: none; width: 42px; font-weight: 800; color: var(--t-muted); }
+.place-word.gold { color: var(--t-accent); }
+.place-name { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.place-pts { flex: none; display: flex; flex-direction: column; align-items: flex-end; font-size: 1rem; }
+.place-pts small { color: var(--t-muted); font-size: 11px; }
+.award-mine { color: var(--t-muted); display: flex; align-items: center; gap: 6px; margin: 0; }
+.award-mine .icon { color: var(--t-accent); }
+/* Awards: cards in two columns. */
+.awards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.award-card { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 14px; background: var(--t-tile); color: var(--t-tile-ink); box-shadow: inset 0 0 0 1px var(--t-tile-line); min-width: 0; }
+.award-icon { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: color-mix(in srgb, var(--t-accent) 30%, transparent); color: var(--t-accent); }
+.award-icon .icon { width: 18px; height: 18px; }
+.award-label { color: var(--t-tile-ink); opacity: 0.75; font-size: 12px; }
+.award-value { font-size: 0.95rem; overflow-wrap: anywhere; }
+/* Footer: ready discs, the ready line, the buttons. */
+.ready-strip { display: flex; align-items: center; gap: 12px; }
+.rdiscs { display: flex; flex-wrap: wrap; gap: 6px; }
+.rdisc { position: relative; display: inline-flex; border-radius: 50%; }
+.rdisc:not(.on) .vote-disc { background: transparent; color: var(--t-text); box-shadow: inset 0 0 0 2px dashed var(--t-muted); outline: 2px dashed var(--t-muted); outline-offset: 2px; }
+.rdisc.on .vote-disc { background: var(--t-accent); color: var(--t-on-accent); }
+.rtick {
+  position: absolute; right: -4px; bottom: -4px; display: inline-grid; place-items: center;
+  width: 18px; height: 18px; border-radius: 50%; background: var(--t-accent); color: var(--t-on-accent); border: 1.5px solid var(--t-bg);
+}
+.rtick .icon { width: 12px; height: 12px; }
+.rstatus { margin: 0; color: var(--t-text); font-size: 0.95rem; min-width: 0; }
+.ready-big, .gold-big { width: 100%; min-height: 56px; }
+.gold-big { background: var(--t-accent); color: var(--t-on-accent); }
+.ready-undo {
+  width: 100%; min-height: 52px; border-radius: var(--radius); background: transparent; color: var(--t-accent);
+  border: 2px solid var(--t-accent); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.ready-undo .icon { width: 18px; height: 18px; }
+.rhost { margin: 0; color: var(--muted); }
+.results-actions { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.ultimate-btn { min-height: 44px; flex: 1 1 auto; }
+.end-btn { min-height: 44px; flex: none; }
+.end-btn.danger { background: var(--danger); color: #1b0c08; }
+.results-footer .ghost { color: var(--t-text); }
+
+/* Part D landscape (9ak.4.8): on a landscape phone the body is the left 55% and the footer a right column.
+   Tablets (taller than 500 px) keep the portrait stack, centred, at most 560 px wide. */
+html[data-rail="1"] .results-frame { flex-direction: row; gap: 10px; }
+html[data-rail="1"] .results-scroll { flex: 0 0 55%; min-width: 0; }
+html[data-rail="1"] .results-footer { flex: 1 1 0; min-width: 0; min-height: 0; overflow-y: auto; border-radius: 22px; }
+@media (orientation: landscape) and (min-height: 501px) {
+  .results-frame { width: 100%; max-width: 560px; margin: 0 auto; }
+}
+
+/* Part A item 5: Cancel on the sheets is plain text: no outline, no 3D edge. */
+.sheet button.ghost.big, .take-sheet button.ghost {
+  box-shadow: none; border: 0; background: transparent; min-height: 48px; color: var(--t-sheet-muted); font-weight: 700;
+}
+
+/* Vote ballots (2.11.1): one chip per player, with room between them; the word after each name keeps its space. */
+.ballots { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 6px 0; }
+.ballot { display: block; }
+
+/* ----- Online play (2.18, CODE.md 9r.5.4): the room, the room list, the passcode ----- */
+
+.room-card { text-align: center; }
+.room-title { margin: 0 0 4px; font-size: 1.25rem; font-weight: 700; overflow-wrap: anywhere; }
+.room-code { margin: 4px 0 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 2.2rem; font-weight: 700; letter-spacing: 0.3em; }
+.room-code-input { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.6rem; letter-spacing: 0.3em; text-align: center; }
+.room-list { margin-top: 4px; }
+.room-item {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%;
+  min-height: 56px; padding: 10px 14px; text-align: left;
+  border-radius: var(--radius); background: var(--t-tile); color: var(--t-tile-ink);
+}
+.room-item:disabled { opacity: 0.55; }
+.room-name { font-size: 1.05rem; font-weight: 700; overflow-wrap: anywhere; }
+
+/* ---- 2.25 and 2.26 (CODE.md 9u): away seats and computer players in the lobby ---- */
+.seat-tag.away-tag { background: var(--t-no); color: var(--t-no-ink); }
+.bot-seat .seat-top { align-items: center; }
+.bot-seat .bot-name { flex: 1; min-width: 0; font: inherit; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--t-row-line); background: var(--t-row); color: var(--t-row-ink); }
+.bot-seat .seg { margin-top: 6px; }
+
+/* ---- 2.38 (CODE.md 9an): take-cards confirm, watching a hand, the seat eye ---- */
+.take-go { width: 100%; background: var(--t-accent); color: var(--t-on-accent); border: 0; font-weight: 800; }
+/* 9an.4 (2.38): Keep my cards (gold, like Take) and the check on a kept seat. */
+.keep-go { background: var(--t-accent); color: var(--t-on-accent); border: 0; font-weight: 800; }
+.seat-kept { display: inline-flex; color: var(--good, #7fd17f); font-size: 0.9em; }
+.seat-kept .icon { width: 1em; height: 1em; }
+.take-confirm-disc, .take-pop-disc { display: flex; justify-content: center; margin: 4px 0 8px; }
+.take-pop .popup-title { text-align: center; }
+.take-pop .take-pop-disc { margin-bottom: 4px; }
+.seat-watched { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(20, 14, 8, 0.7); color: var(--t-accent); }
+.seat-watched .ic { width: 14px; height: 14px; }
+/* 3.0.6 (9ar.1 F), 9as.2 (3.2.2): Watch and Stats are icon-only circles of the same size with a gold ring; cream when open. */
+.watch-btn, .stats-btn { color: var(--t-text); box-shadow: inset 0 0 0 2px var(--t-accent); flex: none; width: 42px; height: 42px; min-height: 42px; padding: 0; }
+.watch-btn.on, .stats-btn.on { background: var(--t-accent); color: var(--t-on-accent); }
+.watch-pill { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 6px auto; padding: 6px 12px; border-radius: 999px; background: var(--t-chip); color: var(--t-chip-ink); font-weight: 700; width: max-content; max-width: 100%; }
+.watch-pill .ic { width: 16px; height: 16px; color: var(--t-accent); }
+.watch-pill button { min-height: 36px; padding: 0 12px; }
+.watching-hand { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+.watching-hand .hand-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.watching-hand .hand-head h2 { margin: 0; }
+/* 9ap.A (2.38.2): the watched hand is a fan like your own (`.hand.fan`), not tappable. */
+.watching-hand .watch-fan .card { pointer-events: none; }
+
+/* 9an.5 (E-f, 2.38): the felt fades in once after a calm catch-up (180 ms). */
+.round-table.catching-up { animation: catch-fade 180ms ease-out; }
+@keyframes catch-fade { from { opacity: 0.6; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .round-table.catching-up { animation: none; } }
+
+/* 9an.8 (2.38): the host's "Remove" link in a notice */
+.net-lost .link-btn { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+/* 9aq (2.39): fewer pop-ups, tap or 3.5 s, small notices, What happened. */
+.round-end-box { margin-top: 10px; background: var(--t-tile); color: var(--t-tile-ink); border-radius: 10px; padding: 6px 10px; line-height: 1.35; }
+.tap-hint { margin-top: 8px; opacity: .7; }
+.done-row { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+.done-dot { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; border: 2px dashed var(--t-muted); color: var(--t-muted); background: transparent; }
+.done-dot.done { border: 2px solid var(--t-accent); background: var(--t-accent); color: var(--t-on-accent); }
+.notice-wrap { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; z-index: 6; }
+.notice-strip { display: flex; align-items: center; gap: 6px; max-width: 260px; background: var(--t-tile); color: var(--t-tile-ink); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 700; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); animation: notice-in 180ms ease-out both; }
+.notice-strip.seen { animation: none; }
+.notice-strip.fading { opacity: 0; transition: opacity 250ms linear; }
+.notice-strip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes notice-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.what-happened { margin-top: 10px; text-align: left; font-size: 13px; }
+.what-title { font-weight: 700; margin-bottom: 4px; }
+.what-line { opacity: .85; }
+.what-line.strong { font-weight: 700; }
+.what-age { display: inline-block; min-width: 44px; opacity: .6; }
+
+/* ----- Voice chat (CODE.md 9aq.9 to 9aq.12, 3.0.0) ----- */
+.voice-wrap { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); display: grid; gap: 6px; }
+.voice-bar { display: flex; align-items: center; gap: 8px; }
+.voice-bar > .big { flex: 1; margin: 0; }
+.round-btn {
+  position: relative; flex: none; width: 56px; height: 56px; min-height: 56px; padding: 0;
+  border-radius: 50%; display: grid; place-items: center;
+  background: var(--t-chip); color: var(--t-chip-ink); border: 2px solid transparent;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+.round-btn .ic { width: 26px; height: 26px; }
+.round-btn:disabled { opacity: 0.45; }
+.mic-btn.on { border-color: #6fd08c; color: #6fd08c; }
+.mic-btn.blocked { color: #e89a5c; }
+.red-dot { position: absolute; top: 6px; right: 6px; width: 9px; height: 9px; border-radius: 50%; background: #d64545; }
+.voice-hint { margin: 0; color: var(--cream); text-align: left; }
+.voice-chip { font-size: 12px; }
+.voice-chip.ok { color: #9fe8b6; }
+button.voice-mute { min-width: 44px; min-height: 44px; }
+button.voice-mute.gold { border: 2px solid var(--t-accent); }
+/* 9aq.9 item 6: the talk ring is set on the element, so it changes no size or position. */
+[data-voice].talking { box-shadow: 0 0 0 3px #6fd08c, 0 0 0 7px rgba(111, 208, 140, 0.35); transition: box-shadow 120ms; }
+.voice-all { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.voice-all .outlined { background: transparent; border: 2px solid var(--t-sheet-muted); color: var(--t-sheet-ink); }
+.voice-sheet { max-height: 88vh; }
+.voice-volume { display: grid; gap: 6px; margin-top: 12px; }
+/* 9aq.12 item 1: an open sheet is not replayed on a redraw. */
+.overlay.seen, .overlay.seen .sheet { animation: none; }
+/* 3.3.2 (CODE.md 9ay.A): a pop-up still on screen at the last redraw (layers.ts) plays no entrance again. Only the
+   containers: the SLAP! countdown (.slap-timer span) keeps its own animation. */
+[data-layer].seen, [data-layer].seen .overlay, [data-layer].seen .sheet, [data-layer].seen .popup, [data-layer].seen .take-card { animation: none; }
+
+/* 9aq.11 (3.0.0): voice on the table. Badges sit on the seat disc, opposite the card count. */
+/* 9aq.16 Fix 3 (3.0.2): sized from --u like the card count (the disc's own unit), so it never covers the initial. */
+.seat-disc .voice-badge {
+  position: absolute; bottom: calc(-0.75 * var(--u, 11px)); width: calc(1.5 * var(--u, 11px)); height: calc(1.5 * var(--u, 11px)); border-radius: 50%;
+  display: grid; place-items: center; background: var(--t-row); color: var(--t-row-ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); pointer-events: none;
+}
+.seat-disc .voice-badge.at-right { right: calc(-0.75 * var(--u, 11px)); }
+.seat-disc .voice-badge.at-left { left: calc(-0.75 * var(--u, 11px)); }
+.seat-disc .voice-badge .ic { width: calc(1 * var(--u, 11px)); height: calc(1 * var(--u, 11px)); }
+.seat-disc .voice-badge.gold { border: 2px solid var(--t-accent); }
+.seat-disc .voice-badge.grey { color: var(--t-row-ink); opacity: 0.5; }
+.table-mic.on { color: #6fd08c; }
+.table-mic.blocked { color: #e89a5c; }
+.table-mic .red-dot, .table-mic .red-dot { top: 4px; right: 4px; }
+.voice-seat-layer { position: fixed; inset: 0; z-index: 35; background: transparent; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.voice-seat-card { width: 100%; max-width: 300px; display: grid; gap: 12px; }
+.voice-seat-name { margin: 0; font-weight: 700; }
+
+/* 9aq.15 A2 (3.0.1): the rail's overflow shelf, at the top of the game menu (copies of the buttons that did not fit). */
+.menu-shelf { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid rgba(0, 0, 0, 0.15); }
+.menu-shelf > .icon-btn, .menu-shelf > .round-chip, .menu-shelf > .target-chip, .menu-shelf > .target-btn { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+.menu-deal { display: flex; gap: 6px; align-items: center; }
+
+/* 3.2.3 (9au.1): the lobby says a game is recorded for AI tuning. */
+.record-chip { display: inline-block; padding: 1px 8px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--t-accent); color: var(--cream); font-size: 0.85em; }
+
+/* 3.10.1 (CODE.md 9bi): the AI recordings panel on Past games uses the dark panel style, not the playing-card face. */
+.record-row { margin-top: 16px; }
+.record-panel-head { display: flex; align-items: center; gap: 10px; }
+.record-panel-head h2 { margin: 0; flex: 1 1 auto; }
+.record-panel-head .ic { flex: none; width: 22px; height: 22px; color: var(--t-accent); }
+.record-panel-head .ic svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.record-row .small { margin: 0; }
+
+/* 9bl.D (4.0.0): Settings › Table style. Three choices side by side; each shows a card back in its own style
+   (the [data-theme-preview] wrapper sets that style's variables). Chosen = filled accent with a check. */
+/* 9br.E.5 (4.3.0): six styles: two rows of three (on a phone too). */
+.style-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.style-choice {
+  flex: 1 1 0; min-width: 0; min-height: 0; padding: 8px 4px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: transparent; color: var(--t-sheet-ink);
+  border: 1.5px solid var(--t-sheet-muted); border-radius: var(--t-btn-radius);
+  font-weight: 700;
+}
+.style-choice.on { background: var(--t-accent); color: var(--t-on-accent); border-color: var(--t-accent); }
+.style-preview { display: block; padding: 6px 0; width: 100%; border-radius: 8px; background: var(--t-bg); }
+.style-preview .card-back { position: relative; display: block; width: 28px; height: 40px; margin: 0 auto; border-width: 2px; }
+.style-name { display: inline-flex; align-items: center; gap: 4px; font-size: 0.85rem; line-height: 1.15; text-align: center; }
+.style-name .ic { width: 14px; height: 14px; }
+
+/* ===== 9bl.G fix round (4.0.0, CODE.md 9bl.G.2, G.4) ===== */
+/* G.2.15: Speakeasy's "your turn" tag is gold lettering, no box. */
+html[data-theme="deco"] .turn-name { background: transparent; color: var(--t-accent); padding: 0; font-family: var(--t-font-head); letter-spacing: 0.08em; }
+/* G.2.3: Speakeasy: only the main button is capitals; secondary buttons keep their case. */
+html[data-theme="deco"] button.secondary { text-transform: none; letter-spacing: 0.04em; }
+/* G.2.4: Speakeasy: the main action button at the bottom of the table fits at 320 px. */
+html[data-theme="deco"] .action-row > button, html[data-theme="deco"] .action-main > button { letter-spacing: 0.06em; }
+/* G.2.13: the Settings title row stays put while the rest of the sheet scrolls. */
+.sound-sheet .sheet-head { position: sticky; top: -16px; z-index: 1; margin: -16px -18px 0; padding: 16px 18px 8px; background: var(--t-sheet); border-bottom: 1px solid var(--t-row-line); }
+
+/* ===== 9bl.H (4.0.0, CODE.md 9bl.H.1, H.2): Speakeasy fixes ===== */
+/* H.1: Speakeasy's SLAP!, PATHETIC!!!, HAHAHA! and Badboy words: gold letters on the black box, no dark stroke
+   (it ate the thin Limelight letters) and a dark-gold offset shadow (the grey ghost was the old black one). */
+html[data-theme="deco"] .slap-word { -webkit-text-stroke: 0; text-shadow: 0 0 0 transparent, 3px 3px 0 #6b5420; }
+/* H.1: Speakeasy's SLAP! pop-up border is gold, not the dark ink. */
+html[data-theme="deco"] .popup.slap { border-color: var(--t-accent); }
+/* H.2: Speakeasy's round note ("Round 1 · first to 10 points") gets a solid background (Speakeasy's tile is transparent). */
+html[data-theme="deco"] .round-note { background: var(--t-note); color: var(--t-note-ink); box-shadow: inset 0 0 0 1px var(--t-note-line); }
+html[data-theme="deco"] .note-layer > .round-note { box-shadow: inset 0 0 0 1px var(--t-note-line), 0 8px 20px rgba(0, 0, 0, 0.35); }
+
+/* 9bl.H.6 (4.0.0): Modern pub and Clean modern: the dark burst words (HAHAHA!, Badboy, PATHETIC!!!) have no dark
+   stroke or dark offset shadow, so the dark letters stay clear on the green, gold and grey bursts. SLAP! is unchanged. */
+html[data-theme="pub"] .popup.haha .slap-word, html[data-theme="modern"] .popup.haha .slap-word,
+html[data-theme="pub"] .popup.badboy .slap-word, html[data-theme="modern"] .popup.badboy .slap-word,
+html[data-theme="pub"] .popup.pathetic .pathetic-word, html[data-theme="modern"] .popup.pathetic .pathetic-word, html[data-theme="neon"] .popup.pathetic .pathetic-word, html[data-theme="warehouse"] .popup.pathetic .pathetic-word { -webkit-text-stroke: 0; text-shadow: 3px 3px 0 rgba(255, 248, 230, 0.75); }
+
+/* ===== 9bl.H.4.3 (4.0.0): Classic, the 3.12.0 look where 9bl changed a rule (not a colour) ===== */
+/* The three special pop-ups have their own bursts (main): HAHAHA! green, Badboy black and gold, PATHETIC grey. */
+html[data-theme="classic"] .popup.slap.badboy { background: radial-gradient(circle at 50% 40%, #fff3c4 0 30%, transparent 31%), repeating-conic-gradient(from 0deg, #f2c14e 0deg 10deg, #1d1d1b 10deg 20deg); }
+html[data-theme="classic"] .popup.badboy .slap-word { color: #f2c14e; }
+html[data-theme="classic"] .popup.slap.pathetic { background: radial-gradient(circle at 50% 40%, #f4f4f4 0 30%, transparent 31%), repeating-conic-gradient(from 0deg, #9e9e9e 0deg 10deg, #616161 10deg 20deg); }
+html[data-theme="classic"] .popup.pathetic .pathetic-word { color: #e53935; }
+/* The table: a dark wooden rail with the felt inside (main's gradients). */
+html[data-theme="classic"] .round-table { background: radial-gradient(120% 80% at 50% 30%, #3b2a22, #1f1612 70%); }
+html[data-theme="classic"] .table-felt { background: radial-gradient(80% 60% at 50% 40%, #2a7d32, #185a1e 60%, #0f3a14); }
+/* 9bl.H.4.3: the in-game and results screens as on 3.12.0: the round chip and the results panels are dark glass,
+   the chosen tab and the ready discs that are done are cream. */
+html[data-theme="classic"] .round-chip { background: rgba(0, 0, 0, 0.25); color: var(--t-text); box-shadow: none; }
+html[data-theme="classic"] .round-chip.on { background: #fbf6e9; color: #1d1d1b; }
+html[data-theme="classic"] .win-card { background: var(--panel); color: var(--t-text); }
+html[data-theme="classic"] .results-tabs { background: rgba(0, 0, 0, 0.25); box-shadow: none; }
+html[data-theme="classic"] .place-row { background: rgba(0, 0, 0, 0.2); color: var(--t-text); }
+html[data-theme="classic"] .place-row.mine { background: rgba(242, 193, 78, 0.14); border: 1.5px solid rgba(242, 193, 78, 0.6); }
+html[data-theme="classic"] .place-word { color: var(--t-muted); }
+/* The YES and NO pills as on 3.12 (darker green and red, so the white text reads). */
+html[data-theme="classic"] .pill.yes { background: #2e7d32; }
+html[data-theme="classic"] .pill.no { background: #c62828; }
+html[data-theme="classic"] .rdisc:not(.on) .vote-disc { background: rgba(251, 246, 233, 0.15); color: var(--t-text); }
+html[data-theme="classic"] .rdisc.on .vote-disc { background: #fbf6e9; color: #1d1d1b; }
+
+/* ---- 9bw (5.0.0): the menu motion (src/ui/fx/). Every layer is removed when its motion ends. ---- */
+/* The menu sheets (Settings, Quick rules, exit, CSV) rise and slide by fx/pages.ts, so their CSS keyframes are off. */
+:is([data-layer="rules"], [data-layer="sound"], [data-layer="exit"], [data-layer="csv"]),
+:is([data-layer="rules"], [data-layer="sound"], [data-layer="exit"], [data-layer="csv"]) .sheet { animation: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* The opening (splash) and the card layers. The stage sits under the sheets (z 30) and pop-ups (z 35). */
+.fx-stage { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 25; display: none; }
+.fx-stage.on { display: block; }
+.fx-splash-bg { background: var(--t-bg-art), var(--t-bg); }
+html[data-splash] .logo { visibility: hidden; }
+html[data-splash] main.home > *, html[data-splash] main.home .stack > * { position: relative; z-index: 26; }
+/* The opening covers the page from the first frame, before its pictures are ready (user 2026-12-15: the menu flashed). */
+html[data-splash] .fx-stage { display: block; }
+/* The menu's buttons, text and the corner buttons wait under the opening; the opening fades them in (inline opacity wins). */
+html[data-splash] main.home > button, html[data-splash] main.home > .home-tools, html[data-splash] main.home > p, html[data-splash] main.home .stack > *,
+html[data-splash] #app > .sound-btn, html[data-splash] #app > .rules-btn { opacity: 0; }
+html[data-splash] #app > .sound-btn, html[data-splash] #app > .rules-btn { z-index: 26; }
+/* 9bx (5.3.0): "Tap to start" under the logo while the opening waits for the sound (splash.ts). The button covers the
+   screen, so a tap anywhere counts; it has no look of its own, only the words. Later than .tap-start (Reaction Tap). */
+.splash-tap { position: fixed; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--t-text); cursor: pointer; z-index: 27; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+/* 9bx.F.1: no ring on the full-screen button; after a key press the ring goes round the words only. */
+.splash-tap, .splash-tap:focus { outline: none; }
+.splash-tap.keyed .splash-tap-pulse { outline: 2px solid var(--t-accent); outline-offset: 6px; border-radius: 6px; }
+/* 9bx.F.3: the app's press scale (button:active) does not apply here: nothing on the screen moves but the logo. */
+.splash-tap.splash-tap:active:not(:disabled) { transform: none; scale: none; }
+.splash-tap.gone { pointer-events: none; }
+.splash-tap-text { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; transform: translateY(8px); pointer-events: none; }
+.splash-tap-text.ready { animation: splash-tap-in 300ms ease-out forwards; }
+.splash-tap-pulse { display: inline-block; font-family: var(--t-font-head); font-weight: var(--t-head-weight); font-size: 1.3rem; letter-spacing: 0.06em; color: var(--t-text); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
+.splash-tap-text.ready .splash-tap-pulse { animation: splash-tap-pulse 1800ms ease-in-out infinite; }
+@keyframes splash-tap-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes splash-tap-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+.fxg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+.fxg.low { z-index: 40; }
+.fxcard { position: absolute; top: 0; left: 0; width: var(--w); aspect-ratio: 5 / 7; border-radius: 6% / 4.3%; background: var(--t-back-img) center / 100% 100% no-repeat, var(--t-back); border: 2px solid var(--t-back-edge); box-sizing: border-box; will-change: transform; }
+.fxcard.flat { border-width: 1px; }
+.fxcover { position: absolute; inset: 0; border-radius: inherit; background: var(--t-back-img) center / 100% 100% no-repeat, var(--t-back); opacity: 0; }
+.fxmv { position: relative; }
+.fxpill { position: absolute; z-index: 0; pointer-events: none; }
+.fxmv > * { position: relative; z-index: 1; }
+.fxmv > .fxpill { position: absolute; }
+/* The deck's own shuffle is drawn by the riffle layer (deal.ts); the deck's cards stay still under it. */
+.deck.shuffling .card-back { animation: none !important; }
+/* While cards are dealt, quiet seats do not dim and the turn glow waits (9bw.N.6). */
+body.fxdeal .not-turn { opacity: 1; }
+body.fxdeal .seat-chip.turn { animation: none; }
+
+/* 9bw.E-G (5.1.0): the card scenes over the table (moments.ts, flights.ts). */
+/* A card whose place a scene is drawing is hidden on the page until the scene lets it show. */
+.fx-hide { visibility: hidden !important; }
+/* The card back that covers a card while it turns over (flights.ts): it fills the card's place. */
+.card-back.fx-cover { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+/* The seat a slapped card lands on rocks for 250 ms (moments.ts: onRock). Scale only, so the seat's own position stays. */
+.seat-hit { animation: seat-rock 250ms ease-out; }
+@keyframes seat-rock { 0% { scale: 1; } 35% { scale: 1.06; } 100% { scale: 1; } }
+/* 9bw.Q.4 (5.1.2): the Stats sheet keeps one size on every tab (its body does not take the tab's height). */
+.stats-sheet .stats-body { height: min(44vh, 340px); overflow-y: auto; }
+/* 9bw.V item 1 (5.2.1): the see-through full slap pop-up is gone (every slap is short); its styles went with it. */
+/* 9bw.H (5.2.0): the Ultimate Round intro and the winner take taps (a tap ends them and presses nothing underneath). */
+/* 9bw.T item 5: above the yellow Settings and Rules buttons (39), below the Settings sheet (45). */
+.fx-stage.taps { pointer-events: auto; z-index: 44; }
+/* 9bw.Y item 3 (5.2.3): HAHAHA! over an open sheet: above the sheets (30), under the pop-ups (35). */
+.fx-stage.over { z-index: 34; }
+/* 9bw.H item 2: last place greys the page: one layer under the stage and the pop-ups, blended with the page (saturation). */
+.fx-drain { position: fixed; inset: 0; background: #808080; mix-blend-mode: saturation; pointer-events: none; z-index: 24; opacity: 0; transition: opacity 400ms ease-out; }
+.fx-drain.on { opacity: 1; }
+.fx-drain.out { opacity: 0; transition: opacity 250ms ease-in; }
+/* 9bw.H item 7: last place is see-through with its text lines (like fx-slap); the scene draws the word above them. */
+.popup-overlay.fx-last { background: none; display: block; padding: 0; }
+.popup.fx-last { position: fixed; left: 50%; top: var(--fx-last-y, 50vh); translate: -50% 0; width: min(92vw, 420px); background: none; border: 0; box-shadow: none; }
+/* 9bw.T items 1 and 3 (5.2.0 fix): the two pills stay cream in every style, with dark text; only the tap hint stays white. */
+.popup.fx-last .tap-hint { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85); }
+.popup.fx-last .slap-who, .popup.fx-last .round-end-box { background: #fbf6e9; color: #1d1d1b; text-shadow: none; }
+@media (max-height: 500px) { .popup.fx-last .round-end-box, .popup.fx-last .tap-hint { margin-top: 4px; } }
+/* 9bw.T item 2: the words come in after the stamp (opacity only; the delay is set in game.ts). */
+@keyframes fx-last-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fx-drain { display: none; } }
+@media (prefers-reduced-motion: reduce) { .seat-hit { animation: none; } }
