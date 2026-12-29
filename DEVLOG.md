@@ -9,3 +9,5 @@ Latest session entries only. Older days move to the top of `docs/archive/devlog/
 - Created starter documentation: `CLAUDE.md`, `PROJECT.md` (with approved Call Bridge rules sections 1–5), `CODE.md`, `TODO.md`, `DEVLOG.md`, and `README.md`.
 - Configured `package.json`, `tsconfig.json`, `tsconfig.rules.json`, `build.mjs`, `.github/workflows/pages.yml`, `.gitignore`, `.gitattributes`, and placeholder `src/index.html` + `src/main.ts` so `npm run check` and `npm run build` are ready.
 - Added standing rule in `CLAUDE.md` to warn the user to start a fresh chat when a conversation gets too long.
+- Recorded approved design decisions in `PROJECT.md` section 6 (optional/adjustable target score, tie -> Ultimate Round, immediate lock-in ratchet bidding, Solo vs. 3 bots first then Multiplayer, no pass-and-play).
+- Completed Phase 1 pure rules engine (`src/rules/types.ts`, `cards.ts`, `deal.ts`, `bidding.ts`, `play.ts`, `scoring.ts`, `index.ts`) and 17 unit tests in `tests/rules/`. Verified `npm run check`, `npm test` (17/17 pass), and `npm run build`.

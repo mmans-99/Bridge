@@ -48,13 +48,13 @@ Status: Initial spec approved by user (2026-12-29).
   - **Win:** Exactly 1 player gets `tricks == call`.
   - **Replay:** `0` exact winners or `2+` exact winners triggers another Ultimate Round until 1 player hits their exact call.
 
-## 6. Open Questions (to decide before building UI / AI)
+## 6. Approved Design Decisions (2026-12-29)
 
-- [ ] Default target score for a standard match (e.g. 20, 30, 40, or customizable at setup).
-- [ ] Tie-breaking when multiple players reach the target score in the same round (trigger Ultimate Round between tied leaders, all 4 players, or highest total?).
-- [ ] Should players be able to adjust their call *after* seeing everyone else's calls and *before* pressing Lock-in, or is each raise locked immediately on send? (Spec says "Once sent/locked, calls can only stay the same or go up" — confirm UI button flow for mobile/pass-and-play.)
-- [ ] Does Round 2+ allow a maximum single call of `13`? (Implied by 13 tricks per round.)
-- [ ] Which game modes for v1: pass-and-play only first, or solo vs. 3 bots first, plus online later?
+- **Target score:** Optional at match start. If unset, play continues round by round and players can set or adjust the target score between rounds (like Pubby).
+- **Tie-breaker at target score:** If 2+ players reach the target score in the same round, proceed to the **Ultimate Round** (exact-call sole winner condition until 1 player wins).
+- **Bidding lock-in flow:** Calls are locked immediately on send. Once sent/locked, a player's call can only stay the same or go up (ratchet rule). Round starts only when combined calls across all 4 players reach `11+` and all calls are locked.
+- **Max single call:** `13` (maximum tricks in a round).
+- **Game modes:** **Solo** (1 human vs. 3 bots) and **Multiplayer** later. No pass-and-play mode needed. Start with **Solo**.
 
 ## Archive Index
 

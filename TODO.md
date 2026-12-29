@@ -6,13 +6,7 @@ Open work only. Move finished lines to `docs/archive/todo/done.md` (newest first
 
 ## Phase 1: Pure Rules Engine (`src/rules/`)
 
-- [ ] Resolve open questions in `PROJECT.md` section 6 (target score, tie-breaks, lock-in button flow, v1 mode order).
-- [ ] Build `src/rules/types.ts` and `src/rules/cards.ts` (52-card deck, rank ordering).
-- [ ] Build `src/rules/deal.ts` (injected `Rng`, valid hand check: >= 1 spade & >= 1 A/K/Q/J, redeal loop).
-- [ ] Build `src/rules/bidding.ts` (Round 2+: min 2, ratchet rule, free-for-all raises, table sum >= 11, lock-in gate).
-- [ ] Build `src/rules/play.ts` (follow suit, forced trump, off-suit discard, trick winner).
-- [ ] Build `src/rules/scoring.ts` (Round 1 `+1/trick`, Round 2+ calls 2–6 vs 7+, Ultimate Round exact-call win/replay).
-- [ ] Write unit tests in `tests/rules/` covering every rule and edge case.
+- Done (2026-12-29) — moved to `docs/archive/todo/done.md`.
 
 ## Phase 2: Session Layer & Bots (`src/session/`, `src/ai/`)
 
